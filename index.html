@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Wireframe — Power BI · SAP Business One</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   PASTEL DESIGN SYSTEM — RetailBI Pro
+════════════════════════════════════════ */
+:root {
+  /* Canvas */
+  --canvas:    #EEF2FA;
+  --card:      #FFFFFF;
+  --card2:     #F7F9FE;
+  --border:    #E2E9F5;
+  --border2:   #D0DCF0;
+
+  /* Pastel swatches */
+  --sky:   #B8D4FF; --sky-deep:#3B82F6;   --sky-soft:#EBF3FF;
+  --sage:  #B2E8D0; --sage-deep:#16A34A;  --sage-soft:#EDFAF4;
+  --rose:  #FBBFD0; --rose-deep:#E11D6A;  --rose-soft:#FEF1F6;
+  --iris:  #C4B5FD; --iris-deep:#7C3AED;  --iris-soft:#F3F0FF;
+  --honey: #FDE68A; --honey-deep:#D97706; --honey-soft:#FFFBEB;
+  --aqua:  #A5F3FC; --aqua-deep:#0891B2;  --aqua-soft:#ECFEFF;
+  --peach: #FED7AA; --peach-deep:#EA580C; --peach-soft:#FFF7ED;
+  --lav:   #DDD6FE; --lav-deep:#6D28D9;   --lav-soft:#F5F3FF;
+  --mint:  #BBF7D0; --mint-deep:#059669;  --mint-soft:#F0FDF4;
+  --blush: #FBCFE8; --blush-deep:#BE185D; --blush-soft:#FDF2F8;
+  --coral: #FCA5A5; --coral-deep:#DC2626; --coral-soft:#FEF2F2;
+
+  /* Typography */
+  --ink:   #0F1829;
+  --ink2:  #334468;
+  --ink3:  #6B7FA8;
+  --ink4:  #A8B8D8;
+
+  /* Elevation */
+  --s1: 0 1px 3px rgba(15,24,41,.06), 0 1px 2px rgba(15,24,41,.04);
+  --s2: 0 4px 16px rgba(15,24,41,.08), 0 2px 4px rgba(15,24,41,.04);
+  --s3: 0 12px 40px rgba(15,24,41,.12), 0 4px 8px rgba(15,24,41,.06);
+  --s4: 0 24px 60px rgba(15,24,41,.18), 0 8px 16px rgba(15,24,41,.08);
+
+  --r:  16px;
+  --r2: 10px;
+  --r3: 6px;
+  --sb: 240px;
+  --hh: 62px;
+  --tr: .22s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans', sans-serif;
+  background: var(--canvas);
+  color: var(--ink2);
+  min-height:100vh;
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border2); border-radius:10px; }
+::-webkit-scrollbar-thumb:hover { background:var(--ink4); }
+
+/* ════════ SIDEBAR ════════ */
+.sb {
+  position:fixed; inset:0 auto 0 0;
+  width:var(--sb);
+  background:var(--card);
+  border-right:1.5px solid var(--border);
+  display:flex; flex-direction:column;
+  z-index:200;
+  box-shadow:var(--s2);
+  overflow-y:auto;
+  transition:transform var(--tr);
+}
+
+.sb-head {
+  display:flex; align-items:center; gap:10px;
+  padding:0 16px;
+  height:var(--hh);
+  border-bottom:1.5px solid var(--border);
+  flex-shrink:0;
+}
+
+.sb-logo-box {
+  width:36px; height:36px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--sky-deep),var(--iris-deep));
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0;
+  box-shadow: 0 4px 12px rgba(59,130,246,.3);
+}
+
+.sb-brand-name {
+  font-family:'DM Serif Display', serif;
+  font-size:17px; color:var(--ink);
+  letter-spacing:-.3px;
+}
+.sb-brand-sub {
+  font-size:9.5px; color:var(--ink4);
+  letter-spacing:1.5px; text-transform:uppercase;
+  font-weight:500;
+}
+
+.sb-grp-label {
+  padding:14px 16px 5px;
+  font-size:9.5px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--ink4);
+  font-weight:600;
+}
+
+.sb-link {
+  display:flex; align-items:center; gap:10px;
+  margin:1px 8px;
+  padding:9px 10px;
+  border-radius:var(--r2);
+  cursor:pointer;
+  font-size:13px; font-weight:500;
+  color:var(--ink3);
+  transition:all var(--tr);
+  border:1.5px solid transparent;
+  text-decoration:none;
+  position:relative;
+}
+.sb-link:hover {
+  background:var(--sky-soft);
+  color:var(--sky-deep);
+  border-color:var(--sky);
+}
+.sb-link.active {
+  background:var(--sky-soft);
+  color:var(--sky-deep);
+  border-color:var(--sky);
+  font-weight:600;
+}
+
+.sb-link-icon {
+  width:28px; height:28px;
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; flex-shrink:0;
+  transition:all var(--tr);
+}
+.sb-link.active .sb-link-icon { background:var(--sky); }
+
+.sb-badge {
+  margin-left:auto;
+  font-size:10px; font-weight:700;
+  padding:2px 8px; border-radius:20px;
+  line-height:1.4;
+}
+.badge-g { background:var(--sage-soft); color:var(--sage-deep); border:1px solid var(--sage); }
+.badge-y { background:var(--honey-soft); color:var(--honey-deep); border:1px solid var(--honey); }
+.badge-r { background:var(--coral-soft); color:var(--coral-deep); border:1px solid var(--coral); }
+
+.sb-footer {
+  margin-top:auto;
+  padding:12px;
+  border-top:1.5px solid var(--border);
+  flex-shrink:0;
+}
+.sap-live-card {
+  background:linear-gradient(135deg,var(--sage-soft),var(--aqua-soft));
+  border:1.5px solid var(--sage);
+  border-radius:12px;
+  padding:12px 14px;
+  display:flex; align-items:center; gap:10px;
+}
+.sap-pulse {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--sage-deep);
+  flex-shrink:0;
+  animation:pulse 2s infinite;
+  box-shadow:0 0 0 0 rgba(22,163,74,.4);
+}
+@keyframes pulse {
+  0%  { box-shadow:0 0 0 0 rgba(22,163,74,.5); }
+  70% { box-shadow:0 0 0 7px rgba(22,163,74,0); }
+  100%{ box-shadow:0 0 0 0 rgba(22,163,74,0); }
+}
+.sap-live-text strong { font-size:12px; color:var(--ink); display:block; }
+.sap-live-text span { font-size:10px; color:var(--ink3); }
+
+/* ════════ TOPBAR ════════ */
+.topbar {
+  position:fixed;
+  top:0; left:var(--sb); right:0;
+  height:var(--hh);
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1.5px solid var(--border);
+  display:flex; align-items:center;
+  padding:0 24px;
+  z-index:100;
+  box-shadow:var(--s1);
+  gap:14px;
+}
+
+.breadcrumb {
+  display:flex; align-items:center; gap:6px;
+  font-size:13px;
+}
+.bc-home { color:var(--ink3); cursor:pointer; }
+.bc-home:hover { color:var(--sky-deep); }
+.bc-sep { color:var(--ink4); }
+.bc-current { color:var(--sky-deep); font-weight:600; }
+
+.topbar-search {
+  display:flex; align-items:center; gap:8px;
+  background:var(--card2);
+  border:1.5px solid var(--border);
+  border-radius:var(--r2);
+  padding:7px 12px;
+  cursor:text; min-width:200px;
+  transition:all var(--tr);
+}
+.topbar-search:focus-within {
+  border-color:var(--sky);
+  background:white;
+  box-shadow:0 0 0 3px rgba(59,130,246,.1);
+}
+.topbar-search span { font-size:14px; color:var(--ink4); }
+.search-inp {
+  border:none; background:transparent;
+  font-family:'DM Sans',sans-serif;
+  font-size:12.5px; color:var(--ink2);
+  outline:none; width:100%;
+}
+.search-inp::placeholder { color:var(--ink4); }
+
+.tb-spacer { flex:1; }
+
+.tb-icon-btn {
+  width:36px; height:36px;
+  border-radius:var(--r2);
+  border:1.5px solid var(--border);
+  background:var(--card);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:15px;
+  transition:all var(--tr); position:relative;
+  flex-shrink:0;
+}
+.tb-icon-btn:hover {
+  background:var(--sky-soft);
+  border-color:var(--sky);
+  transform:translateY(-1px);
+  box-shadow:var(--s1);
+}
+.tb-icon-btn:active { transform:translateY(0); }
+
+.notif-dot {
+  position:absolute; top:5px; right:5px;
+  width:7px; height:7px; border-radius:50%;
+  background:var(--rose-deep);
+  border:1.5px solid white;
+  animation: notifPop .3s ease;
+}
+@keyframes notifPop { from{transform:scale(0)} to{transform:scale(1)} }
+
+.sap-chip {
+  display:flex; align-items:center; gap:6px;
+  background:var(--sage-soft);
+  border:1.5px solid var(--sage);
+  border-radius:20px;
+  padding:5px 13px;
+  font-size:11px; font-weight:600;
+  color:var(--sage-deep);
+  letter-spacing:.3px;
+  flex-shrink:0;
+}
+
+.avatar-btn {
+  width:34px; height:34px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--sky),var(--iris));
+  border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Serif Display',serif;
+  font-size:13px; color:var(--sky-deep);
+  cursor:pointer; flex-shrink:0;
+  transition:all var(--tr);
+}
+.avatar-btn:hover { border-color:var(--sky-deep); box-shadow:var(--s2); }
+
+/* ════════ MAIN ════════ */
+.main {
+  margin-left:var(--sb);
+  padding-top:var(--hh);
+}
+
+.page {
+  padding:24px;
+  display:none;
+  animation:pageIn .28s cubic-bezier(.4,0,.2,1);
+}
+.page.active { display:block; }
+
+@keyframes pageIn {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ════════ PAGE HEADER ════════ */
+.pg-head {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  margin-bottom:20px; gap:12px; flex-wrap:wrap;
+}
+.pg-head h1 {
+  font-family:'DM Serif Display', serif;
+  font-size:26px; color:var(--ink);
+  letter-spacing:-.4px; line-height:1.2;
+}
+.pg-head p { font-size:12px; color:var(--ink3); margin-top:4px; }
+
+.pg-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+/* ════════ FILTER BAR ════════ */
+.filter-bar {
+  display:flex; gap:4px;
+  background:var(--card2);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:4px;
+}
+.filter-btn {
+  padding:6px 15px;
+  border-radius:8px;
+  font-size:12px; font-weight:600;
+  color:var(--ink3);
+  cursor:pointer;
+  transition:all var(--tr);
+  font-family:'DM Sans',sans-serif;
+  border:1.5px solid transparent;
+  background:transparent;
+  white-space:nowrap;
+}
+.filter-btn:hover { background:var(--sky-soft); color:var(--sky-deep); }
+.filter-btn.on { background:var(--sky-deep); color:white; border-color:var(--sky-deep); }
+
+/* ════════ ACTION BUTTON ════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 16px; border-radius:var(--r2);
+  font-size:12px; font-weight:600;
+  cursor:pointer; transition:all var(--tr);
+  font-family:'DM Sans',sans-serif;
+  border:1.5px solid transparent;
+  line-height:1;
+  white-space:nowrap;
+}
+.btn:hover { transform:translateY(-1px); }
+.btn:active { transform:translateY(0); }
+
+.btn-sky    { background:var(--sky-deep); color:white; box-shadow:0 4px 14px rgba(59,130,246,.3); }
+.btn-sky:hover { background:#2563EB; box-shadow:0 6px 20px rgba(59,130,246,.4); }
+.btn-ghost  { background:var(--card); color:var(--ink2); border-color:var(--border); }
+.btn-ghost:hover { background:var(--sky-soft); border-color:var(--sky); color:var(--sky-deep); }
+.btn-sage   { background:var(--sage-deep); color:white; box-shadow:0 4px 14px rgba(22,163,74,.25); }
+.btn-rose   { background:var(--rose-deep); color:white; }
+.btn-sm     { padding:5px 12px; font-size:11px; }
+.btn-xs     { padding:4px 10px; font-size:10.5px; }
+
+/* ════════ GRID SYSTEM ════════ */
+.g5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.g21{ display:grid; grid-template-columns:2fr 1fr; gap:14px; }
+.g12{ display:grid; grid-template-columns:1fr 2fr; gap:14px; }
+.g32{ display:grid; grid-template-columns:3fr 2fr; gap:14px; }
+.span2 { grid-column:span 2; }
+.span3 { grid-column:span 3; }
+.span4 { grid-column:span 4; }
+.mt12 { margin-top:12px; }
+.mt20 { margin-top:20px; }
+.mt8  { margin-top:8px; }
+
+/* ════════ CARD ════════ */
+.card {
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  padding:18px;
+  transition:all var(--tr);
+}
+.card:hover { box-shadow:var(--s2); }
+.card-hd {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:14px;
+  font-size:11.5px; font-weight:700;
+  color:var(--ink3); letter-spacing:.6px;
+  text-transform:uppercase;
+}
+.sap-src {
+  font-family:'DM Mono',monospace;
+  font-size:9.5px; font-weight:500;
+  padding:2px 7px; border-radius:5px;
+  background:var(--sage-soft);
+  color:var(--sage-deep);
+  border:1px solid var(--sage);
+  letter-spacing:.3px;
+  text-transform:none;
+}
+
+/* ════════ KPI STAT CARD ════════ */
+.kc {
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  padding:18px;
+  cursor:pointer;
+  transition:all var(--tr);
+  position:relative;
+  overflow:hidden;
+}
+.kc::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0) 60%, rgba(255,255,255,.4) 100%);
+  pointer-events:none;
+}
+.kc:hover {
+  transform:translateY(-3px);
+  box-shadow:var(--s3);
+}
+.kc:active { transform:translateY(-1px); }
+
+.kc-stripe {
+  position:absolute; top:0; left:0; right:0;
+  height:3.5px; border-radius:var(--r) var(--r) 0 0;
+}
+.kc-icon {
+  width:42px; height:42px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+  margin-bottom:12px;
+}
+.kc-label {
+  font-size:11px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.8px;
+  color:var(--ink3); margin-bottom:6px;
+}
+.kc-value {
+  font-family:'DM Serif Display', serif;
+  font-size:32px; line-height:1;
+  color:var(--ink); margin-bottom:8px;
+  letter-spacing:-.5px;
+}
+.kc-trend {
+  display:flex; align-items:center; gap:5px;
+  font-size:11px; font-weight:600;
+}
+.kc-sub {
+  font-size:10px; color:var(--ink4); margin-top:4px;
+  display:flex; align-items:center; gap:4px;
+}
+/* sparkline inside card */
+.kc-spark { margin-top:12px; }
+.kc-spark svg { width:100%; }
+
+/* Colour variants */
+.kc-sky    .kc-stripe { background:linear-gradient(90deg,var(--sky),var(--sky-deep)); }
+.kc-sky    .kc-icon   { background:var(--sky-soft); }
+.kc-sky    .kc-value  { color:var(--sky-deep); }
+
+.kc-sage   .kc-stripe { background:linear-gradient(90deg,var(--sage),var(--sage-deep)); }
+.kc-sage   .kc-icon   { background:var(--sage-soft); }
+.kc-sage   .kc-value  { color:var(--sage-deep); }
+
+.kc-rose   .kc-stripe { background:linear-gradient(90deg,var(--rose),var(--rose-deep)); }
+.kc-rose   .kc-icon   { background:var(--rose-soft); }
+.kc-rose   .kc-value  { color:var(--rose-deep); }
+
+.kc-iris   .kc-stripe { background:linear-gradient(90deg,var(--iris),var(--iris-deep)); }
+.kc-iris   .kc-icon   { background:var(--iris-soft); }
+.kc-iris   .kc-value  { color:var(--iris-deep); }
+
+.kc-honey  .kc-stripe { background:linear-gradient(90deg,var(--honey),var(--honey-deep)); }
+.kc-honey  .kc-icon   { background:var(--honey-soft); }
+.kc-honey  .kc-value  { color:var(--honey-deep); }
+
+.kc-aqua   .kc-stripe { background:linear-gradient(90deg,var(--aqua),var(--aqua-deep)); }
+.kc-aqua   .kc-icon   { background:var(--aqua-soft); }
+.kc-aqua   .kc-value  { color:var(--aqua-deep); }
+
+.kc-peach  .kc-stripe { background:linear-gradient(90deg,var(--peach),var(--peach-deep)); }
+.kc-peach  .kc-icon   { background:var(--peach-soft); }
+.kc-peach  .kc-value  { color:var(--peach-deep); }
+
+.kc-lav    .kc-stripe { background:linear-gradient(90deg,var(--lav),var(--lav-deep)); }
+.kc-lav    .kc-icon   { background:var(--lav-soft); }
+.kc-lav    .kc-value  { color:var(--lav-deep); }
+
+.kc-mint   .kc-stripe { background:linear-gradient(90deg,var(--mint),var(--mint-deep)); }
+.kc-mint   .kc-icon   { background:var(--mint-soft); }
+.kc-mint   .kc-value  { color:var(--mint-deep); }
+
+.kc-blush  .kc-stripe { background:linear-gradient(90deg,var(--blush),var(--blush-deep)); }
+.kc-blush  .kc-icon   { background:var(--blush-soft); }
+.kc-blush  .kc-value  { color:var(--blush-deep); }
+
+.kc-coral  .kc-stripe { background:linear-gradient(90deg,var(--coral),var(--coral-deep)); }
+.kc-coral  .kc-icon   { background:var(--coral-soft); }
+.kc-coral  .kc-value  { color:var(--coral-deep); }
+
+.up   { color:var(--sage-deep); }
+.down { color:var(--coral-deep); }
+.flat { color:var(--ink3); }
+
+/* ════════ DEPT CARD ════════ */
+.dept-card {
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  cursor:pointer;
+  transition:all var(--tr);
+  position:relative;
+}
+.dept-card:hover { transform:translateY(-3px); box-shadow:var(--s3); border-color:var(--border2); }
+
+.dept-card-top {
+  padding:14px 16px 12px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.dept-icon-wrap {
+  width:38px; height:38px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+}
+.dept-title { font-size:13.5px; font-weight:700; color:var(--ink); }
+.dept-score-wrap { text-align:right; }
+.dept-score {
+  font-family:'DM Serif Display',serif;
+  font-size:24px; line-height:1;
+}
+.dept-body { padding:12px 16px 14px; }
+
+.mini-bar-row {
+  display:grid; grid-template-columns:1fr auto;
+  align-items:center; gap:8px;
+  margin-bottom:8px;
+}
+.mini-bar-row:last-child { margin-bottom:0; }
+.mbl { font-size:11px; color:var(--ink3); }
+.mbv { font-size:11px; font-weight:700; white-space:nowrap; }
+.mb-track {
+  height:5px;
+  background:var(--canvas);
+  border-radius:10px; overflow:hidden;
+  grid-column:1/-1; margin-top:-5px;
+}
+.mb-fill { height:100%; border-radius:10px; transition:width 1s cubic-bezier(.4,0,.2,1); }
+
+/* ════════ STATUS PILL ════════ */
+.pill {
+  padding:3px 10px; border-radius:20px;
+  font-size:10px; font-weight:700;
+  letter-spacing:.4px; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:4px;
+}
+.pill-g { background:var(--sage-soft); color:var(--sage-deep); border:1px solid var(--sage); }
+.pill-y { background:var(--honey-soft); color:var(--honey-deep); border:1px solid var(--honey); }
+.pill-r { background:var(--coral-soft); color:var(--coral-deep); border:1px solid var(--coral); }
+.pill-b { background:var(--sky-soft); color:var(--sky-deep); border:1px solid var(--sky); }
+
+/* ════════ SECTION HEADING ════════ */
+.sec-h {
+  display:flex; align-items:center; gap:10px;
+  margin:20px 0 14px;
+}
+.sec-h-text { font-size:14px; font-weight:700; color:var(--ink); white-space:nowrap; }
+.sec-h-line { flex:1; height:1.5px; background:var(--border); }
+.sec-h-pill { flex-shrink:0; }
+
+/* ════════ ALERT BANNER ════════ */
+.alert {
+  display:flex; align-items:center; gap:10px;
+  padding:11px 16px; border-radius:12px;
+  font-size:12.5px; font-weight:500;
+  margin-bottom:16px;
+  animation:slideIn .3s ease;
+}
+@keyframes slideIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+.alert-r { background:var(--coral-soft); border:1.5px solid var(--coral); color:var(--coral-deep); }
+.alert-y { background:var(--honey-soft); border:1.5px solid var(--honey); color:var(--honey-deep); }
+.alert-g { background:var(--sage-soft); border:1.5px solid var(--sage); color:var(--sage-deep); }
+.alert strong { font-weight:700; }
+.alert .alert-action { margin-left:auto; flex-shrink:0; }
+
+/* ════════ DATA TABLE ════════ */
+.tbl { width:100%; border-collapse:collapse; font-size:12px; }
+.tbl thead tr { background:var(--card2); }
+.tbl th {
+  padding:9px 13px; text-align:left;
+  font-size:10px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px;
+  color:var(--ink4);
+  border-bottom:1.5px solid var(--border);
+  white-space:nowrap;
+}
+.tbl td {
+  padding:10px 13px;
+  border-bottom:1px solid var(--border);
+  color:var(--ink2); vertical-align:middle;
+}
+.tbl tbody tr:last-child td { border-bottom:none; }
+.tbl tbody tr { transition:background var(--tr); cursor:pointer; }
+.tbl tbody tr:hover td { background:var(--sky-soft); }
+
+/* ════════ TABS ════════ */
+.tabs {
+  display:flex; gap:3px;
+  background:var(--card2);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:4px; margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.tab {
+  padding:7px 16px; border-radius:8px;
+  font-size:12px; font-weight:600;
+  color:var(--ink3); cursor:pointer;
+  transition:all var(--tr);
+  font-family:'DM Sans',sans-serif;
+  border:1.5px solid transparent;
+  white-space:nowrap;
+}
+.tab:hover { background:var(--sky-soft); color:var(--sky-deep); }
+.tab.on { background:var(--card); color:var(--sky-deep); border-color:var(--sky); box-shadow:var(--s1); }
+
+/* ════════ PROGRESS RING ════════ */
+.ring-wrap {
+  display:flex; flex-direction:column;
+  align-items:center; gap:6px;
+}
+.ring-val {
+  font-family:'DM Serif Display',serif;
+  font-size:24px; color:var(--ink);
+  letter-spacing:-.3px;
+}
+.ring-lbl { font-size:10.5px; color:var(--ink3); text-align:center; font-weight:500; }
+
+/* ════════ MODAL ════════ */
+.overlay {
+  position:fixed; inset:0;
+  background:rgba(15,24,41,.35);
+  backdrop-filter:blur(6px);
+  z-index:500;
+  display:none; align-items:center; justify-content:center;
+  padding:16px;
+}
+.overlay.open { display:flex; }
+
+.modal {
+  background:var(--card);
+  border-radius:20px;
+  width:min(560px,96vw);
+  max-height:88vh; overflow-y:auto;
+  box-shadow:var(--s4);
+  border:1.5px solid var(--border);
+  animation:modalIn .3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.9) translateY(10px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+.modal-head {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 24px 0;
+}
+.modal-title {
+  font-family:'DM Serif Display',serif;
+  font-size:22px; color:var(--ink); letter-spacing:-.3px;
+}
+.modal-x {
+  width:32px; height:32px; border-radius:8px;
+  background:var(--canvas); border:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:14px; color:var(--ink3);
+  transition:all var(--tr); flex-shrink:0;
+}
+.modal-x:hover { background:var(--coral-soft); border-color:var(--coral); color:var(--coral-deep); }
+.modal-body { padding:18px 24px 24px; }
+
+.modal-kpi-hero {
+  border-radius:14px; padding:20px;
+  text-align:center; margin-bottom:16px;
+}
+.modal-kpi-val {
+  font-family:'DM Serif Display',serif;
+  font-size:56px; letter-spacing:-1px; line-height:1;
+}
+.modal-kpi-lbl { font-size:12px; font-weight:500; margin-top:6px; opacity:.7; }
+
+.modal-info-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+  margin-bottom:16px;
+}
+.modal-info-box {
+  border-radius:10px; padding:10px 12px; text-align:center;
+}
+.modal-info-box .label { font-size:9.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; opacity:.6; }
+.modal-info-box .value { font-size:12px; font-weight:700; margin-top:3px; }
+
+.modal-desc {
+  background:var(--card2); border:1.5px solid var(--border);
+  border-radius:12px; padding:14px;
+  font-size:12.5px; color:var(--ink2); line-height:1.7;
+  margin-bottom:16px;
+}
+.modal-desc strong { color:var(--ink); }
+
+.modal-actions { display:flex; gap:8px; flex-wrap:wrap; }
+
+
+
+
+/* ════════ TOAST ════════ */
+#toast {
+  position:fixed; bottom:24px; left:50%;
+  transform:translateX(-50%) translateY(70px);
+  background:var(--ink);
+  color:white;
+  padding:10px 20px; border-radius:12px;
+  font-size:12.5px; font-weight:500;
+  z-index:700;
+  transition:.4s cubic-bezier(.34,1.56,.64,1);
+  opacity:0; pointer-events:none;
+  white-space:nowrap;
+  box-shadow:var(--s4);
+  max-width:80vw;
+  text-align:center;
+}
+#toast.show {
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* ════════ CHART TOOLTIPS ════════ */
+.ct {
+  position:fixed; pointer-events:none;
+  background:var(--ink); color:white;
+  padding:6px 10px; border-radius:8px;
+  font-size:11px; font-weight:500;
+  z-index:600; opacity:0; transition:.15s;
+  white-space:nowrap;
+}
+.ct.show { opacity:1; }
+
+/* ════════ RESPONSIVE ════════ */
+@media(max-width:1100px){
+  .g5{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:900px){
+  .g5,.g4{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(2,1fr);}
+  .g21,.g12,.g32{grid-template-columns:1fr;}
+}
+@media(max-width:680px){
+  :root{--sb:0px;}
+  .sb{transform:translateX(-100%);}
+  .sb.open{transform:translateX(0);}
+  .topbar{left:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ████ TOOLTIP ████ -->
+<div class="ct" id="ct"></div>
+
+<!-- ████ TOAST ████ -->
+<div id="toast"></div>
+
+<!-- ████ KPI MODAL ████ -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="mTitle">KPI Detail</div>
+      <div class="modal-x" onclick="closeModal()">✕</div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- ████████████████ SIDEBAR ████████████████ -->
+<aside class="sb" id="sidebar">
+  <div class="sb-head">
+    <div class="sb-logo-box">📊</div>
+    <div>
+      <div class="sb-brand-name">Retail Wireframe</div>
+      <div class="sb-brand-sub">Power BI · SAP B1</div>
+    </div>
+  </div>
+
+  <div class="sb-grp-label">Overview</div>
+  <div class="sb-link active" onclick="nav('home')">
+    <div class="sb-link-icon">🏠</div> Master KPI
+  </div>
+  <div class="sb-link" onclick="nav('analytics')">
+    <div class="sb-link-icon">📈</div> Sales Analytics
+  </div>
+
+  <div class="sb-grp-label">Departments</div>
+  <div class="sb-link" onclick="nav('tools')">
+    <div class="sb-link-icon">🔧</div> Tools <span class="sb-badge badge-g">82</span>
+  </div>
+  <div class="sb-link" onclick="nav('tiles')">
+    <div class="sb-link-icon">🏗️</div> Tiles <span class="sb-badge badge-y">61</span>
+  </div>
+  <div class="sb-link" onclick="nav('plumbing')">
+    <div class="sb-link-icon">🚿</div> Plumbing <span class="sb-badge badge-y">58</span>
+  </div>
+  <div class="sb-link" onclick="nav('electrical')">
+    <div class="sb-link-icon">⚡</div> Electrical <span class="sb-badge badge-y">63</span>
+  </div>
+  <div class="sb-link" onclick="nav('paints')">
+    <div class="sb-link-icon">🎨</div> Paints <span class="sb-badge badge-r">42</span>
+  </div>
+  <div class="sb-link" onclick="nav('fasteners')">
+    <div class="sb-link-icon">🔩</div> Fasteners <span class="sb-badge badge-y">57</span>
+  </div>
+  <div class="sb-link" onclick="nav('cod')">
+    <div class="sb-link-icon">🚚</div> COD <span class="sb-badge badge-y">63</span>
+  </div>
+  <div class="sb-link" onclick="nav('wholesale')">
+    <div class="sb-link-icon">🏭</div> Wholesale <span class="sb-badge badge-g">71</span>
+  </div>
+
+  <div class="sb-grp-label">Operations</div>
+  <div class="sb-link" onclick="nav('inventory')">
+    <div class="sb-link-icon">📦</div> Inventory
+  </div>
+
+
+
+
+  <div class="sb-footer">
+    <div class="sap-live-card" >
+      <div class="sap-pulse" ></div>
+      <div class="sap-live-text">
+        <strong>Power BI → SAP B1</strong>
+        <span>DirectQuery · 15 min refresh</span>
+      </div>
+    </div>
+    
+  </div>
+</aside>
+
+<!-- ████████████████ TOPBAR ████████████████ -->
+<header class="topbar">
+  <div class="breadcrumb">
+    <span class="bc-home" onclick="nav('home')">Dashboard</span>
+    <span class="bc-sep">›</span>
+    <span class="bc-current" id="bcPage">Master KPI</span>
+  </div>
+
+  <div class="topbar-search">
+    <span>🔍</span>
+    <input class="search-inp" id="searchInp" placeholder="Search KPI, department…" oninput="doSearch(this.value)">
+  </div>
+
+  <div class="tb-spacer"></div>
+
+  <div class="tb-icon-btn" onclick="toast('🔄 Refreshing SAP B1 data — pulling latest figures…')" title="Refresh">🔄</div>
+
+  <div class="tb-icon-btn" onclick="toast('📊 Full-screen mode activated')" title="Fullscreen">⛶</div>
+  <div class="tb-icon-btn" onclick="toast('📤 PDF export queued — downloading shortly')" title="Export">⬇️</div>
+  <div class="sap-chip"><div class="sap-pulse"></div>Power BI · SAP B1</div>
+  <div class="avatar-btn" onclick="toast('👤 Admin User · CEO View · All departments visible')">AD</div>
+</header>
+
+<!-- ████████████████ MAIN ████████████████ -->
+<main class="main">
+
+<!-- ═══════════════════════════════════
+     PAGE: HOME — MASTER KPI
+═══════════════════════════════════ -->
+<div class="page active" id="pg-home">
+
+  <div class="pg-head">
+    <div>
+      <h1>Master KPI Overview</h1>
+      <p>All 9 departments · Power BI DirectQuery → SAP Business One · March 2026</p>
+    </div>
+    <div class="pg-actions">
+      <div class="filter-bar" id="fb-home">
+        <button class="filter-btn" onclick="setF(this,'fb-home','Today')">Today</button>
+        <button class="filter-btn" onclick="setF(this,'fb-home','WTD')">WTD</button>
+        <button class="filter-btn on" onclick="setF(this,'fb-home','MTD')">MTD</button>
+        <button class="filter-btn" onclick="setF(this,'fb-home','YTD')">YTD</button>
+        <button class="filter-btn" onclick="setF(this,'fb-home','Custom ▾')">Custom ▾</button>
+      </div>
+
+      <button class="btn btn-sky btn-sm" onclick="toast('📤 Dashboard exported as PDF')">📤 Export</button>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="alert alert-r" style="cursor:pointer" onclick="nav('paints')">
+    <span>🔴</span>
+    <span><strong>Power BI Conditional Alert — 3 Red Flags:</strong> Paints Tinting 14% · COD Collection Rate 10% · Tiles Damage 87% &nbsp;<span style="font-size:10.5px;opacity:.75;font-weight:400;">— Thresholds configured via Power BI Conditional Formatting rules</span></span>
+    <span style="margin-left:auto;font-size:11px;font-weight:600;white-space:nowrap;">View Paints →</span>
+  </div>
+
+  <!-- ROW 1 KPI CARDS -->
+  <div class="g5">
+    <div class="kc kc-sky" onclick="openModal('Total Sales vs Target','87.4%','sky','Sales achieved vs monthly target across all 9 departments. <strong>Top performer:</strong> Wholesale at 95%. <strong>Needs attention:</strong> Paints at 24% and Electrical Retail at 22%. Blended company rate sitting at 87.4%, trending upward at +5.2% vs last month.','OINV · ORDR')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">💰</div>
+      <div class="kc-label">Total Sales vs Target</div>
+      <div class="kc-value">87.4%</div>
+      <div class="kc-trend up">▲ +5.2% vs last month</div>
+      <div class="kc-sub">🔗 SAP: OINV</div>
+      <div class="kc-spark"><svg height="32" viewBox="0 0 140 32"><polyline points="0,26 18,20 36,23 54,13 72,16 90,9 108,12 126,5 140,7" fill="none" stroke="var(--sky)" stroke-width="2" stroke-linecap="round"/><polyline points="0,26 18,20 36,23 54,13 72,16 90,9 108,12 126,5 140,7 140,32 0,32" fill="rgba(59,130,246,.07)"/></svg></div>
+    </div>
+    <div class="kc kc-sage" onclick="openModal('Gross Margin %','34.7%','sage','Company blended gross margin. <strong>Tools leads at 72%</strong>, Plumbing at 75%. Tiles at 37% is below the 45% target. Paints margin severely impacted by machine downtime. Overall margin healthy at +1.8% above target.','OINV · OPCH')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">📊</div>
+      <div class="kc-label">Gross Margin %</div>
+      <div class="kc-value">34.7%</div>
+      <div class="kc-trend up">▲ +1.8% above target</div>
+      <div class="kc-sub">🔗 SAP: OINV, OPCH</div>
+      <div class="kc-spark"><svg height="32" viewBox="0 0 140 32"><polyline points="0,22 18,18 36,20 54,14 72,11 90,7 108,10 126,6 140,8" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round"/><polyline points="0,22 18,18 36,20 54,14 72,11 90,7 108,10 126,6 140,8 140,32 0,32" fill="rgba(22,163,74,.07)"/></svg></div>
+    </div>
+    <div class="kc kc-honey" onclick="openModal('Stock Turnover','81×','honey','Average stock turns company-wide. <strong>Fasteners leads at 92×</strong>. Tiles at 23× and Paints at 18× are dragging the average down. Target is 90×. Improving reorder points will be key to reaching target next quarter.','OITM · OWTR')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">🔄</div>
+      <div class="kc-label">Stock Turnover</div>
+      <div class="kc-value">81×</div>
+      <div class="kc-trend flat">→ Target: 90×</div>
+      <div class="kc-sub">🔗 SAP: OITM, OWTR</div>
+      <div class="kc-spark"><svg height="32" viewBox="0 0 140 32"><polyline points="0,18 18,20 36,16 54,18 72,14 90,16 108,13 126,15 140,11" fill="none" stroke="var(--honey)" stroke-width="2" stroke-linecap="round"/><polyline points="0,18 18,20 36,16 54,18 72,14 90,16 108,13 126,15 140,11 140,32 0,32" fill="rgba(217,119,6,.07)"/></svg></div>
+    </div>
+    <div class="kc kc-coral" onclick="openModal('Dead Stock Value','13%','coral','<strong>13% of total inventory value</strong> tied up in non-moving stock. Concentrated in Tiles (87% of returns damaged) and discontinued Electrical lines. A clearance campaign and return-to-supplier process is recommended within 30 days.','OITM · OIGE')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">📦</div>
+      <div class="kc-label">Dead Stock Value</div>
+      <div class="kc-value">13%</div>
+      <div class="kc-trend down">▼ Clearance Required</div>
+      <div class="kc-sub">🔗 SAP: OITM</div>
+      <div class="kc-spark"><svg height="32" viewBox="0 0 140 32"><polyline points="0,9 18,11 36,10 54,13 72,15 90,17 108,14 126,16 140,19" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"/><polyline points="0,9 18,11 36,10 54,13 72,15 90,17 108,14 126,16 140,19 140,32 0,32" fill="rgba(220,38,38,.07)"/></svg></div>
+    </div>
+    <div class="kc kc-lav" onclick="openModal('Out-of-Stock Rate','53%','lav','<strong>Critical: 53% of SKUs are out of stock company-wide.</strong> Worst affected: Plumbing (71%), Paints (75%). Emergency purchase orders raised for Plumbing. Auto-replenishment rules need reconfiguring in SAP immediately.','OITM · OSRN')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">⚠️</div>
+      <div class="kc-label">Out-of-Stock Rate</div>
+      <div class="kc-value">53%</div>
+      <div class="kc-trend down">▼ Critical — Replenish</div>
+      <div class="kc-sub">🔗 SAP: OITM</div>
+      <div class="kc-spark"><svg height="32" viewBox="0 0 140 32"><polyline points="0,14 18,12 36,16 54,10 72,14 90,8 108,12 126,6 140,9" fill="none" stroke="var(--lav)" stroke-width="2" stroke-linecap="round"/><polyline points="0,14 18,12 36,16 54,10 72,14 90,8 108,12 126,6 140,9 140,32 0,32" fill="rgba(109,40,217,.07)"/></svg></div>
+    </div>
+  </div>
+
+  <!-- ROW 2 KPI CARDS -->
+  <div class="g5 mt12">
+    <div class="kc kc-mint" onclick="openModal('Complaint Resolution','59%','mint','59% of customer complaints resolved within SLA. <strong>Target is 80%.</strong> Main complaint drivers are out-of-stock situations and long wait times in Plumbing and Electrical departments. Escalation process needs streamlining.','OSRT · OCRD')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">😊</div>
+      <div class="kc-label">Complaint Resolution</div>
+      <div class="kc-value">59%</div>
+      <div class="kc-trend up">▲ +4% vs last month</div>
+      <div class="kc-sub">Target: 80%</div>
+    </div>
+    <div class="kc kc-sky" onclick="openModal('Sales per Employee','+18%','sky','Staff generating 18% above benchmark revenue. <strong>Plumbing leads at 75% per staff.</strong> Electrical retail at 22% needs targeted coaching. New upselling training programme showing positive results.','OINV · OHEM')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">👤</div>
+      <div class="kc-label">Sales per Employee</div>
+      <div class="kc-value">+18%</div>
+      <div class="kc-trend up">▲ Above benchmark</div>
+      <div class="kc-sub">🔗 SAP: OHEM</div>
+    </div>
+    <div class="kc kc-peach" onclick="openModal('Avg Transaction Value','73%','peach','Average basket size is 73% of target. <strong>Wholesale driving highest transaction values.</strong> Tiles project orders averaging 72% of target value. Upselling at checkout improving across all departments.','OINV · ORDR')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">🛒</div>
+      <div class="kc-label">Avg Transaction Value</div>
+      <div class="kc-value">73%</div>
+      <div class="kc-trend up">▲ Growing basket size</div>
+      <div class="kc-sub">🔗 SAP: OINV</div>
+    </div>
+    <div class="kc kc-aqua" onclick="openModal('Stock Variance Accuracy','95%','aqua','<strong>Excellent: 95% accuracy</strong> between SAP system and physical counts. Monthly cycle counts working well in Tools and Electrical. Tiles needs an urgent recount — variance detected in premium imported range.','OIGE · OITM')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">✅</div>
+      <div class="kc-label">Stock Variance Accuracy</div>
+      <div class="kc-value">95%</div>
+      <div class="kc-trend up">▲ Near perfect</div>
+      <div class="kc-sub">🔗 SAP: OIGE</div>
+    </div>
+    <div class="kc kc-rose" onclick="openModal('Failed Delivery Rate','25%','rose','<strong>1 in 4 deliveries fails first attempt.</strong> Main reasons: customer not home (60%), wrong address (25%), access issues (15%). Route optimisation and pre-delivery customer contact recommended.','ODLN · OPCH')">
+      <div class="kc-stripe"></div>
+      <div class="kc-icon">🚚</div>
+      <div class="kc-label">Failed Delivery Rate</div>
+      <div class="kc-value">25%</div>
+      <div class="kc-trend down">▼ Needs improvement</div>
+      <div class="kc-sub">🔗 SAP: ODLN</div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="sec-h mt20">
+    <div class="sec-h-text">📊 Performance Analytics</div>
+    <div class="sec-h-line"></div>
+    <span class="pill pill-b sec-h-pill">LIVE · SAP B1</span>
+  </div>
+
+  <div class="g21">
+    <!-- BAR CHART CARD -->
+    <div class="card">
+      <div class="card-hd">Sales vs Target — All Departments <span class="sap-src">OINV · ORDR</span></div>
+      <svg viewBox="0 0 540 200" style="width:100%;overflow:visible">
+        <!-- grid -->
+        <line x1="44" y1="10" x2="44" y2="158" stroke="var(--border)" stroke-width="1"/>
+        <line x1="44" y1="158" x2="534" y2="158" stroke="var(--border)" stroke-width="1"/>
+        <line x1="44" y1="118" x2="534" y2="118" stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <line x1="44" y1="78"  x2="534" y2="78"  stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <line x1="44" y1="38"  x2="534" y2="38"  stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <text x="38" y="161" text-anchor="end" font-size="9" fill="var(--ink4)" font-family="DM Sans">0%</text>
+        <text x="38" y="121" text-anchor="end" font-size="9" fill="var(--ink4)" font-family="DM Sans">25%</text>
+        <text x="38" y="81"  text-anchor="end" font-size="9" fill="var(--ink4)" font-family="DM Sans">50%</text>
+        <text x="38" y="41"  text-anchor="end" font-size="9" fill="var(--ink4)" font-family="DM Sans">75%</text>
+        <!-- bars (click to nav) -->
+        <!-- Tools 73% -->
+        <g onclick="nav('tools')" style="cursor:pointer" class="chart-bar">
+          <rect x="52" y="70" width="40" height="88" rx="6" fill="var(--sky)" opacity=".5"/>
+          <rect x="52" y="70" width="18" height="88" rx="6" fill="var(--sky-deep)"/>
+          <text x="72" y="65" text-anchor="middle" font-size="9.5" fill="var(--sky-deep)" font-weight="700" font-family="DM Sans">73%</text>
+          <text x="72" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Tools</text>
+        </g>
+        <!-- Tiles 79% -->
+        <g onclick="nav('tiles')" style="cursor:pointer">
+          <rect x="111" y="62" width="40" height="96" rx="6" fill="var(--honey)" opacity=".5"/>
+          <rect x="111" y="62" width="18" height="96" rx="6" fill="var(--honey-deep)"/>
+          <text x="131" y="57" text-anchor="middle" font-size="9.5" fill="var(--honey-deep)" font-weight="700" font-family="DM Sans">79%</text>
+          <text x="131" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Tiles</text>
+        </g>
+        <!-- Plumbing 75% -->
+        <g onclick="nav('plumbing')" style="cursor:pointer">
+          <rect x="170" y="68" width="40" height="90" rx="6" fill="var(--aqua)" opacity=".5"/>
+          <rect x="170" y="68" width="18" height="90" rx="6" fill="var(--aqua-deep)"/>
+          <text x="190" y="63" text-anchor="middle" font-size="9.5" fill="var(--aqua-deep)" font-weight="700" font-family="DM Sans">75%</text>
+          <text x="190" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Plumb.</text>
+        </g>
+        <!-- Electrical 54% -->
+        <g onclick="nav('electrical')" style="cursor:pointer">
+          <rect x="229" y="94" width="40" height="64" rx="6" fill="var(--iris)" opacity=".5"/>
+          <rect x="229" y="94" width="18" height="64" rx="6" fill="var(--iris-deep)"/>
+          <text x="249" y="89" text-anchor="middle" font-size="9.5" fill="var(--iris-deep)" font-weight="700" font-family="DM Sans">54%</text>
+          <text x="249" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Electr.</text>
+        </g>
+        <!-- Paints 24% -->
+        <g onclick="nav('paints')" style="cursor:pointer">
+          <rect x="288" y="129" width="40" height="29" rx="6" fill="var(--rose)" opacity=".5"/>
+          <rect x="288" y="129" width="18" height="29" rx="6" fill="var(--rose-deep)"/>
+          <text x="308" y="124" text-anchor="middle" font-size="9.5" fill="var(--rose-deep)" font-weight="700" font-family="DM Sans">24%</text>
+          <text x="308" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Paints</text>
+        </g>
+        <!-- Fasteners 83% -->
+        <g onclick="nav('fasteners')" style="cursor:pointer">
+          <rect x="347" y="58" width="40" height="100" rx="6" fill="var(--peach)" opacity=".5"/>
+          <rect x="347" y="58" width="18" height="100" rx="6" fill="var(--peach-deep)"/>
+          <text x="367" y="53" text-anchor="middle" font-size="9.5" fill="var(--peach-deep)" font-weight="700" font-family="DM Sans">83%</text>
+          <text x="367" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Fast.</text>
+        </g>
+        <!-- COD 78% -->
+        <g onclick="nav('cod')" style="cursor:pointer">
+          <rect x="406" y="64" width="40" height="94" rx="6" fill="var(--aqua)" opacity=".5"/>
+          <rect x="406" y="64" width="18" height="94" rx="6" fill="var(--aqua-deep)"/>
+          <text x="426" y="59" text-anchor="middle" font-size="9.5" fill="var(--aqua-deep)" font-weight="700" font-family="DM Sans">78%</text>
+          <text x="426" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">COD</text>
+        </g>
+        <!-- Wholesale 95% -->
+        <g onclick="nav('wholesale')" style="cursor:pointer">
+          <rect x="465" y="42" width="40" height="116" rx="6" fill="var(--mint)" opacity=".5"/>
+          <rect x="465" y="42" width="18" height="116" rx="6" fill="var(--mint-deep)"/>
+          <text x="485" y="37" text-anchor="middle" font-size="9.5" fill="var(--mint-deep)" font-weight="700" font-family="DM Sans">95%</text>
+          <text x="485" y="173" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Whole.</text>
+        </g>
+        <!-- Target line 90% -->
+        <line x1="44" y1="46" x2="534" y2="46" stroke="var(--coral-deep)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <rect x="507" y="35" width="30" height="14" rx="4" fill="var(--coral-soft)"/>
+        <text x="522" y="44.5" text-anchor="middle" font-size="8" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">Target</text>
+      </svg>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px">
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)"><div style="width:10px;height:10px;border-radius:3px;background:var(--sky-deep)"></div>Actual Sales</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)"><div style="width:18px;height:2px;background:var(--coral-deep)"></div>Target (90%)</div>
+        <div style="font-size:10px;color:var(--ink4);margin-left:auto">💡 Click bars to open department page</div>
+      </div>
+    </div>
+
+    <!-- HEALTH SCORES -->
+    <div class="card">
+      <div class="card-hd">Department Health Scores</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div onclick="nav('tools')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--sky-deep)">🔧 Tools</span>
+            <span style="font-size:12px;font-weight:700;color:var(--sage-deep)">82</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:82%;height:100%;background:linear-gradient(90deg,var(--sage),var(--sage-deep));border-radius:8px;animation:barGrow .8s ease"></div>
+          </div>
+        </div>
+        <div onclick="nav('wholesale')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--mint-deep)">🏭 Wholesale</span>
+            <span style="font-size:12px;font-weight:700;color:var(--sage-deep)">71</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:71%;height:100%;background:linear-gradient(90deg,var(--mint),var(--mint-deep));border-radius:8px"></div>
+          </div>
+        </div>
+        <div onclick="nav('cod')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--aqua-deep)">🚚 COD</span>
+            <span style="font-size:12px;font-weight:700;color:var(--honey-deep)">63</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:63%;height:100%;background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));border-radius:8px"></div>
+          </div>
+        </div>
+        <div onclick="nav('electrical')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--iris-deep)">⚡ Electrical</span>
+            <span style="font-size:12px;font-weight:700;color:var(--honey-deep)">63</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:63%;height:100%;background:linear-gradient(90deg,var(--iris),var(--iris-deep));border-radius:8px"></div>
+          </div>
+        </div>
+        <div onclick="nav('tiles')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--honey-deep)">🏗️ Tiles</span>
+            <span style="font-size:12px;font-weight:700;color:var(--honey-deep)">61</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:61%;height:100%;background:linear-gradient(90deg,var(--honey),var(--honey-deep));border-radius:8px"></div>
+          </div>
+        </div>
+        <div onclick="nav('plumbing')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--aqua-deep)">🚿 Plumbing</span>
+            <span style="font-size:12px;font-weight:700;color:var(--honey-deep)">58</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:58%;height:100%;background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));border-radius:8px"></div>
+          </div>
+        </div>
+        <div onclick="nav('fasteners')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--peach-deep)">🔩 Fasteners</span>
+            <span style="font-size:12px;font-weight:700;color:var(--honey-deep)">57</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:57%;height:100%;background:linear-gradient(90deg,var(--peach),var(--peach-deep));border-radius:8px"></div>
+          </div>
+        </div>
+        <div onclick="nav('paints')" style="cursor:pointer;transition:all .2s" onmouseenter="this.style.transform='translateX(3px)'" onmouseleave="this.style.transform=''">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600;color:var(--rose-deep)">🎨 Paints</span>
+            <span style="font-size:12px;font-weight:700;color:var(--coral-deep)">42</span>
+          </div>
+          <div style="height:9px;background:var(--canvas);border-radius:8px;overflow:hidden">
+            <div style="width:42%;height:100%;background:linear-gradient(90deg,var(--rose),var(--rose-deep));border-radius:8px"></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:14px;justify-content:center" onclick="nav('analytics')">View Full Analytics →</button>
+    </div>
+  </div>
+
+  <!-- DEPT CARDS GRID -->
+  <div class="sec-h">
+    <div class="sec-h-text">🏬 Department Scorecards</div>
+    <div class="sec-h-line"></div>
+    <button class="btn btn-ghost btn-sm sec-h-pill" onclick="toast('📋 All department comparison report generated')">Compare All</button>
+  </div>
+
+  <div class="g3">
+    <!-- Tools -->
+    <div class="dept-card" onclick="nav('tools')">
+      <div class="dept-card-top" style="background:linear-gradient(135deg,var(--sky-soft),white)">
+        <div>
+          <div class="dept-icon-wrap" style="background:var(--sky)">🔧</div>
+          <div class="dept-title" style="margin-top:8px">Tools</div>
+        </div>
+        <div class="dept-score-wrap">
+          <div class="dept-score" style="color:var(--sage-deep)">82</div>
+          <span class="pill pill-g">Good</span>
+        </div>
+      </div>
+      <div class="dept-body">
+        <div class="mini-bar-row"><span class="mbl">Monthly Sales</span><span class="mbv" style="color:var(--sky-deep)">73%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:73%;background:linear-gradient(90deg,var(--sky),var(--sky-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Gross Margin</span><span class="mbv" style="color:var(--sage-deep)">72%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:72%;background:linear-gradient(90deg,var(--sage),var(--sage-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Dead Stock</span><span class="mbv" style="color:var(--coral-deep)">35%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:35%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Display Compliance</span><span class="mbv" style="color:var(--sage-deep)">88%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:88%;background:linear-gradient(90deg,var(--mint),var(--mint-deep))"></div></div>
+      </div>
+    </div>
+    <!-- Tiles -->
+    <div class="dept-card" onclick="nav('tiles')">
+      <div class="dept-card-top" style="background:linear-gradient(135deg,var(--honey-soft),white)">
+        <div>
+          <div class="dept-icon-wrap" style="background:var(--honey)">🏗️</div>
+          <div class="dept-title" style="margin-top:8px">Tiles</div>
+        </div>
+        <div class="dept-score-wrap">
+          <div class="dept-score" style="color:var(--honey-deep)">61</div>
+          <span class="pill pill-y">Review</span>
+        </div>
+      </div>
+      <div class="dept-body">
+        <div class="mini-bar-row"><span class="mbl">Sales/Sq. Meter</span><span class="mbv" style="color:var(--honey-deep)">79%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:79%;background:linear-gradient(90deg,var(--honey),var(--honey-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Gross Margin</span><span class="mbv" style="color:var(--honey-deep)">37%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:37%;background:linear-gradient(90deg,var(--honey),var(--honey-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Stock Damage Rate</span><span class="mbv" style="color:var(--coral-deep)">87%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:87%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Inventory Turnover</span><span class="mbv" style="color:var(--coral-deep)">23%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:23%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+      </div>
+    </div>
+    <!-- Plumbing -->
+    <div class="dept-card" onclick="nav('plumbing')">
+      <div class="dept-card-top" style="background:linear-gradient(135deg,var(--aqua-soft),white)">
+        <div>
+          <div class="dept-icon-wrap" style="background:var(--aqua)">🚿</div>
+          <div class="dept-title" style="margin-top:8px">Plumbing</div>
+        </div>
+        <div class="dept-score-wrap">
+          <div class="dept-score" style="color:var(--honey-deep)">58</div>
+          <span class="pill pill-y">Review</span>
+        </div>
+      </div>
+      <div class="dept-body">
+        <div class="mini-bar-row"><span class="mbl">SKU Availability</span><span class="mbv" style="color:var(--coral-deep)">29%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:29%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Sales per Staff</span><span class="mbv" style="color:var(--aqua-deep)">75%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:75%;background:linear-gradient(90deg,var(--aqua),var(--aqua-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Fast-Moving Avail.</span><span class="mbv" style="color:var(--honey-deep)">39%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:39%;background:linear-gradient(90deg,var(--honey),var(--honey-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Stock Variance</span><span class="mbv" style="color:var(--coral-deep)">30%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:30%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+      </div>
+    </div>
+    <!-- Electrical -->
+    <div class="dept-card" onclick="nav('electrical')">
+      <div class="dept-card-top" style="background:linear-gradient(135deg,var(--iris-soft),white)">
+        <div>
+          <div class="dept-icon-wrap" style="background:var(--iris)">⚡</div>
+          <div class="dept-title" style="margin-top:8px">Electrical</div>
+        </div>
+        <div class="dept-score-wrap">
+          <div class="dept-score" style="color:var(--honey-deep)">63</div>
+          <span class="pill pill-y">Review</span>
+        </div>
+      </div>
+      <div class="dept-body">
+        <div class="mini-bar-row"><span class="mbl">Hi-Margin Sales</span><span class="mbv" style="color:var(--iris-deep)">54%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:54%;background:linear-gradient(90deg,var(--iris),var(--iris-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">SKU Turnover</span><span class="mbv" style="color:var(--coral-deep)">23%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:23%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Warranty Returns</span><span class="mbv" style="color:var(--honey-deep)">26%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:26%;background:linear-gradient(90deg,var(--honey),var(--honey-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Fast-Moving Avail.</span><span class="mbv" style="color:var(--sage-deep)">70%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:70%;background:linear-gradient(90deg,var(--sage),var(--sage-deep))"></div></div>
+      </div>
+    </div>
+    <!-- Paints -->
+    <div class="dept-card" onclick="nav('paints')">
+      <div class="dept-card-top" style="background:linear-gradient(135deg,var(--rose-soft),white)">
+        <div>
+          <div class="dept-icon-wrap" style="background:var(--rose)">🎨</div>
+          <div class="dept-title" style="margin-top:8px">Paints</div>
+        </div>
+        <div class="dept-score-wrap">
+          <div class="dept-score" style="color:var(--coral-deep)">42</div>
+          <span class="pill pill-r">Critical</span>
+        </div>
+      </div>
+      <div class="dept-body">
+        <div class="mini-bar-row"><span class="mbl">Paint Mixing Orders</span><span class="mbv" style="color:var(--rose-deep)">25%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:25%;background:linear-gradient(90deg,var(--rose),var(--rose-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Sales/Color Cat.</span><span class="mbv" style="color:var(--coral-deep)">24%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:24%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Tinting Machine</span><span class="mbv" style="color:var(--coral-deep)">14%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:14%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Stock Expiry Control</span><span class="mbv" style="color:var(--coral-deep)">25%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:25%;background:linear-gradient(90deg,var(--coral),var(--coral-deep))"></div></div>
+      </div>
+    </div>
+    <!-- Wholesale -->
+    <div class="dept-card" onclick="nav('wholesale')">
+      <div class="dept-card-top" style="background:linear-gradient(135deg,var(--mint-soft),white)">
+        <div>
+          <div class="dept-icon-wrap" style="background:var(--mint)">🏭</div>
+          <div class="dept-title" style="margin-top:8px">Wholesale</div>
+        </div>
+        <div class="dept-score-wrap">
+          <div class="dept-score" style="color:var(--sage-deep)">71</div>
+          <span class="pill pill-g">Good</span>
+        </div>
+      </div>
+      <div class="dept-body">
+        <div class="mini-bar-row"><span class="mbl">Dealer Sales Growth</span><span class="mbv" style="color:var(--mint-deep)">95%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:95%;background:linear-gradient(90deg,var(--mint),var(--mint-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">New Customers</span><span class="mbv" style="color:var(--sage-deep)">+25</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:25%;background:linear-gradient(90deg,var(--sage),var(--sage-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Credit Coll. Days</span><span class="mbv" style="color:var(--honey-deep)">30d</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:30%;background:linear-gradient(90deg,var(--honey),var(--honey-deep))"></div></div>
+        <div class="mini-bar-row" style="margin-top:8px"><span class="mbl">Order Value Growth</span><span class="mbv" style="color:var(--mint-deep)">+30%</span></div>
+        <div class="mb-track"><div class="mb-fill" style="width:30%;background:linear-gradient(90deg,var(--mint),var(--mint-deep))"></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /pg-home -->
+
+
+<!-- ═══════════════════════════════════
+     DEPARTMENT PAGES (generated dynamically)
+═══════════════════════════════════ -->
+<div class="page" id="pg-tools">
+  <div class="pg-head">
+    <div><h1 style="color:var(--sky-deep)">🔧 Tools Department</h1><p>Health Score: 82/100 · SAP: OINV, OITM, OITB · Status: Good</p></div>
+    <div class="pg-actions">
+      <div class="filter-bar" id="fb-tools">
+        <button class="filter-btn" onclick="setF(this,'fb-tools','Today')">Today</button>
+        <button class="filter-btn on" onclick="setF(this,'fb-tools','MTD')">MTD</button>
+        <button class="filter-btn" onclick="setF(this,'fb-tools','YTD')">YTD</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button>
+      <button class="btn btn-sky btn-sm" onclick="toast('📤 Tools department report exported')">Export</button>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="kc kc-sky" onclick="openModal('Monthly Sales','73%','sky','Sales achieved vs monthly target. Trending toward 76% by month end at current velocity. Power Tools subcategory is the top driver. Garden tools subdued this season.','OINV')"><div class="kc-stripe"></div><div class="kc-icon">💰</div><div class="kc-label">Monthly Sales</div><div class="kc-value">73%</div><div class="kc-trend up">▲ Trending up</div><div class="kc-sub">SAP: OINV</div></div>
+    <div class="kc kc-sage" onclick="openModal('Gross Margin %','72%','sage','Excellent margin. Top SKUs: Power drills (78%), Hand tools (68%). Premium brand mix maintaining pricing. Recommend protecting this by avoiding deep discounting.','OINV · OPCH')"><div class="kc-stripe"></div><div class="kc-icon">📈</div><div class="kc-label">Gross Margin %</div><div class="kc-value">72%</div><div class="kc-trend up">▲ Above target</div><div class="kc-sub">SAP: OPCH</div></div>
+    <div class="kc kc-honey" onclick="openModal('Stock Turnover Rate','3×/mo','honey','Stock rotating 3 times per month. Power tools move fastest. Garden tools and seasonal items are slow in current season.','OITM · OWTR')"><div class="kc-stripe"></div><div class="kc-icon">🔄</div><div class="kc-label">Stock Turnover Rate</div><div class="kc-value">3×</div><div class="kc-trend flat">→ Normal range</div><div class="kc-sub">SAP: OITM</div></div>
+    <div class="kc kc-coral" onclick="openModal('Dead Stock Value','35%','coral','High dead stock in seasonal and discontinued lines. Recommend clearance sale for garden tools and a supplier return for 22 discontinued SKUs.','OITM · OIGE')"><div class="kc-stripe"></div><div class="kc-icon">📦</div><div class="kc-label">Dead Stock Value</div><div class="kc-value">35%</div><div class="kc-trend down">▼ Clearance needed</div><div class="kc-sub">SAP: OIGE</div></div>
+    <div class="kc kc-lav" onclick="openModal('Out-of-Stock Incidents','21 cases','lav','21 SKU stockout incidents this month. 8 are classified as fast-movers. Reorder point adjustment in SAP recommended for these 8 items immediately.','OITM · OSRN')"><div class="kc-stripe"></div><div class="kc-icon">⚠️</div><div class="kc-label">Out-of-Stock Incidents</div><div class="kc-value">21</div><div class="kc-trend flat">→ Monitor closely</div><div class="kc-sub">SAP: OITM</div></div>
+    <div class="kc kc-mint" onclick="openModal('Display Compliance','88%','mint','88% of planogram standards met across all zones. 3 shelving zones need repositioning. Seasonal promotional display updated successfully last week.','Manual + OITM')"><div class="kc-stripe"></div><div class="kc-icon">🏪</div><div class="kc-label">Display Compliance</div><div class="kc-value">88%</div><div class="kc-trend up">▲ Above 85% standard</div><div class="kc-sub">Manual audit</div></div>
+  </div>
+  <div class="g2 mt12">
+    <div class="card"><div class="card-hd">6-Month Sales Trend <span class="sap-src">OINV</span></div>
+      <svg viewBox="0 0 380 130" style="width:100%"><line x1="20" y1="10" x2="20" y2="110" stroke="var(--border)" stroke-width="1"/><line x1="20" y1="110" x2="370" y2="110" stroke="var(--border)" stroke-width="1"/><polyline points="20,88 84,72 148,80 212,56 276,48 340,40" fill="none" stroke="var(--sky-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="20,88 84,72 148,80 212,56 276,48 340,40 340,110 20,110" fill="rgba(59,130,246,.06)"/><circle cx="20" cy="88" r="4" fill="var(--sky-deep)"/><circle cx="84" cy="72" r="4" fill="var(--sky-deep)"/><circle cx="148" cy="80" r="4" fill="var(--sky-deep)"/><circle cx="212" cy="56" r="4" fill="var(--sky-deep)"/><circle cx="276" cy="48" r="4" fill="var(--sky-deep)"/><circle cx="340" cy="40" r="4" fill="var(--sky-deep)"/><text x="20" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Oct</text><text x="84" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Nov</text><text x="148" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Dec</text><text x="212" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Jan</text><text x="276" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Feb</text><text x="340" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Mar</text></svg>
+    </div>
+    <div class="card"><div class="card-hd">Margin by Sub-Category <span class="sap-src">OINV</span></div>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+        <div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="font-weight:500">Power Tools</span><span style="font-weight:700;color:var(--sage-deep)">78%</span></div><div style="height:7px;background:var(--canvas);border-radius:6px"><div style="width:78%;height:100%;background:linear-gradient(90deg,var(--sage),var(--sage-deep));border-radius:6px"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="font-weight:500">Measuring Tools</span><span style="font-weight:700;color:var(--aqua-deep)">74%</span></div><div style="height:7px;background:var(--canvas);border-radius:6px"><div style="width:74%;height:100%;background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));border-radius:6px"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="font-weight:500">Hand Tools</span><span style="font-weight:700;color:var(--sky-deep)">68%</span></div><div style="height:7px;background:var(--canvas);border-radius:6px"><div style="width:68%;height:100%;background:linear-gradient(90deg,var(--sky),var(--sky-deep));border-radius:6px"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="font-weight:500">Safety Equipment</span><span style="font-weight:700;color:var(--honey-deep)">62%</span></div><div style="height:7px;background:var(--canvas);border-radius:6px"><div style="width:62%;height:100%;background:linear-gradient(90deg,var(--honey),var(--honey-deep));border-radius:6px"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="font-weight:500">Garden Tools</span><span style="font-weight:700;color:var(--peach-deep)">52%</span></div><div style="height:7px;background:var(--canvas);border-radius:6px"><div style="width:52%;height:100%;background:linear-gradient(90deg,var(--peach),var(--peach-deep));border-radius:6px"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS EXTRA VISUALS -->
+  <div class="g3 mt12">
+    <div class="card">
+      <div class="card-hd">Top SKU Performance <span class="sap-src">OINV · OITM</span></div>
+      <table class="tbl">
+        <thead><tr><th>SKU</th><th>Description</th><th>Sales %</th><th>Margin</th><th>Stock</th></tr></thead>
+        <tbody>
+          <tr onclick="toast('🔍 Drill-through: Bosch Drill 800W — PBI Page: SKU Detail')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--sky-deep)">TL-1042</td><td>Bosch Drill 800W</td><td><span style="color:var(--sage-deep);font-weight:700">94%</span></td><td style="color:var(--sage-deep)">78%</td><td><span class="pill pill-g">In Stock</span></td></tr>
+          <tr onclick="toast('🔍 Drill-through: Stanley Tape 5M — PBI Page: SKU Detail')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--sky-deep)">TL-0218</td><td>Stanley Tape 5M</td><td><span style="color:var(--sage-deep);font-weight:700">88%</span></td><td style="color:var(--sage-deep)">72%</td><td><span class="pill pill-g">In Stock</span></td></tr>
+          <tr onclick="toast('🔍 Drill-through: DeWalt Hammer — PBI Page: SKU Detail')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--sky-deep)">TL-0876</td><td>DeWalt Hammer 20oz</td><td><span style="color:var(--honey-deep);font-weight:700">65%</span></td><td style="color:var(--honey-deep)">60%</td><td><span class="pill pill-y">Low</span></td></tr>
+          <tr onclick="toast('🔍 Drill-through: Makita Grinder — PBI Page: SKU Detail')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--sky-deep)">TL-1188</td><td>Makita Grinder 4"</td><td><span style="color:var(--honey-deep);font-weight:700">54%</span></td><td style="color:var(--sky-deep)">68%</td><td><span class="pill pill-y">Low</span></td></tr>
+          <tr onclick="toast('🔍 Drill-through: Garden Rake — PBI Page: SKU Detail')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--sky-deep)">TL-0341</td><td>Garden Rake Steel</td><td><span style="color:var(--coral-deep);font-weight:700">22%</span></td><td style="color:var(--honey-deep)">50%</td><td><span class="pill pill-r">OOS</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--sky-soft);border-radius:8px;border:1px solid var(--sky);font-size:10.5px;color:var(--sky-deep);">
+        💡 <strong>Power BI:</strong> This table uses Row-Level Security filtered by department role
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Dead Stock vs Active — Donut <span class="sap-src">OITM</span></div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 0">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="42" fill="none" stroke="var(--canvas)" stroke-width="16"/>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="var(--sage-deep)" stroke-width="16"
+            stroke-dasharray="165.4 263.9" stroke-dashoffset="0" stroke-linecap="butt" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="var(--honey-deep)" stroke-width="16"
+            stroke-dasharray="52.8 263.9" stroke-dashoffset="-165.4" stroke-linecap="butt" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="var(--coral-deep)" stroke-width="16"
+            stroke-dasharray="45.7 263.9" stroke-dashoffset="-218.2" stroke-linecap="butt" transform="rotate(-90 55 55)"/>
+          <text x="55" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" font-family="DM Serif Display">1,240</text>
+          <text x="55" y="62" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">SKUs</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:7px"><div style="width:10px;height:10px;border-radius:3px;background:var(--sage-deep)"></div><div><div style="font-size:11px;font-weight:600;color:var(--ink)">Active Stock</div><div style="font-size:10px;color:var(--ink3)">820 SKUs (66%)</div></div></div>
+          <div style="display:flex;align-items:center;gap:7px"><div style="width:10px;height:10px;border-radius:3px;background:var(--honey-deep)"></div><div><div style="font-size:11px;font-weight:600;color:var(--ink)">Low Stock</div><div style="font-size:10px;color:var(--ink3)">180 SKUs (15%)</div></div></div>
+          <div style="display:flex;align-items:center;gap:7px"><div style="width:10px;height:10px;border-radius:3px;background:var(--coral-deep)"></div><div><div style="font-size:11px;font-weight:600;color:var(--ink)">Dead Stock</div><div style="font-size:10px;color:var(--ink3)">240 SKUs (19%)</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Monthly Target Achievement <span class="sap-src">OINV</span></div>
+      <svg viewBox="0 0 280 160" style="width:100%">
+        <line x1="28" y1="10" x2="28" y2="130" stroke="var(--border)" stroke-width="1"/>
+        <line x1="28" y1="130" x2="272" y2="130" stroke="var(--border)" stroke-width="1"/>
+        <line x1="28" y1="90" x2="272" y2="90" stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <line x1="28" y1="50" x2="272" y2="50" stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <g onclick="toast('Oct: 61% of target')"><rect x="36" y="105" width="22" height="25" rx="5" fill="var(--sky)" opacity=".7"/><text x="47" y="101" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">61%</text><text x="47" y="143" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">Oct</text></g>
+        <g onclick="toast('Nov: 58% of target')"><rect x="74" y="107" width="22" height="23" rx="5" fill="var(--sky)" opacity=".7"/><text x="85" y="103" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">58%</text><text x="85" y="143" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">Nov</text></g>
+        <g onclick="toast('Dec: 67% of target')"><rect x="112" y="99" width="22" height="31" rx="5" fill="var(--sky)" opacity=".8"/><text x="123" y="95" text-anchor="middle" font-size="8.5" fill="var(--sky-deep)" font-family="DM Sans">67%</text><text x="123" y="143" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">Dec</text></g>
+        <g onclick="toast('Jan: 69% of target')"><rect x="150" y="96" width="22" height="34" rx="5" fill="var(--sky-deep)" opacity=".7"/><text x="161" y="92" text-anchor="middle" font-size="8.5" fill="var(--sky-deep)" font-family="DM Sans">69%</text><text x="161" y="143" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">Jan</text></g>
+        <g onclick="toast('Feb: 71% of target')"><rect x="188" y="92" width="22" height="38" rx="5" fill="var(--sky-deep)" opacity=".8"/><text x="199" y="88" text-anchor="middle" font-size="8.5" fill="var(--sky-deep)" font-family="DM Sans">71%</text><text x="199" y="143" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">Feb</text></g>
+        <g onclick="toast('Mar: 73% of target — current month')"><rect x="226" y="85" width="22" height="45" rx="5" fill="var(--sky-deep)"/><text x="237" y="81" text-anchor="middle" font-size="8.5" fill="var(--sky-deep)" font-weight="700" font-family="DM Sans">73%</text><text x="237" y="143" text-anchor="middle" font-size="8" fill="var(--sky-deep)" font-weight="700" font-family="DM Sans">Mar</text></g>
+        <line x1="28" y1="52" x2="272" y2="52" stroke="var(--coral-deep)" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="273" y="55" font-size="7.5" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">T</text>
+      </svg>
+      <div style="font-size:9.5px;color:var(--ink4);text-align:center;margin-top:4px;">Trend: +2.4% avg monthly growth. Target: 90%</div>
+    </div>
+  </div>
+</div><!-- /tools -->
+
+
+<!-- TILES -->
+<div class="page" id="pg-tiles">
+  <div class="pg-head"><div><h1 style="color:var(--honey-deep)">🏗️ Tiles Department</h1><p>Health Score: 61/100 · SAP: OINV, OITM, OWTR · Review Required</p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-tiles"><button class="filter-btn on" onclick="setF(this,'fb-tiles','MTD')">MTD</button><button class="filter-btn" onclick="setF(this,'fb-tiles','YTD')">YTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button><button class="btn btn-sky btn-sm" onclick="toast('📤 Tiles report exported')">Export</button></div>
+  </div>
+  <div class="alert alert-y">🟡 <strong>Stock Damage Rate at 87%</strong> — Warehouse palletisation and stacking procedures require urgent review <button class="btn btn-ghost btn-sm alert-action" onclick="toast('🔔 Warehouse review ticket raised')">Raise Ticket</button></div>
+  <div class="g3">
+    <div class="kc kc-honey" onclick="openModal('Sales per Sq. Meter','79%','honey','Revenue per square meter of showroom. Main showroom floor performing well at 86%. Outdoor display area underperforming at 48%. Seasonal displays refresh recommended.','OINV')"><div class="kc-stripe"></div><div class="kc-icon">📐</div><div class="kc-label">Sales per Sq. Meter</div><div class="kc-value">79%</div><div class="kc-trend up">▲ Above target</div><div class="kc-sub">SAP: OINV</div></div>
+    <div class="kc kc-peach" onclick="openModal('Project Order Value','72%','peach','Average project order value. Residential projects up 15% vs last month. Commercial project pipeline growing with 3 large quotes pending conversion.','ORDR')"><div class="kc-stripe"></div><div class="kc-icon">🏗️</div><div class="kc-label">Project Order Value</div><div class="kc-value">72%</div><div class="kc-trend up">▲ Growing</div><div class="kc-sub">SAP: ORDR</div></div>
+    <div class="kc kc-honey" onclick="openModal('Gross Margin %','37%','honey','Below 45% target. Margin pressure from imported tiles where exchange rate has moved unfavourably. Local range margins healthy at 52%. Pricing review needed on import lines.','OINV · OPCH')"><div class="kc-stripe"></div><div class="kc-icon">📊</div><div class="kc-label">Gross Margin %</div><div class="kc-value">37%</div><div class="kc-trend down">▼ Below 45% target</div><div class="kc-sub">SAP: OPCH</div></div>
+    <div class="kc kc-coral" onclick="openModal('Bulk Order Conv. Rate','30%','coral','Only 30% of bulk order quotes converting. Sales team follow-up rate has dropped. Recommend CRM integration in SAP and automated follow-up workflow at 48-hour mark.','OQUT → ORDR')"><div class="kc-stripe"></div><div class="kc-icon">📋</div><div class="kc-label">Bulk Order Conv. Rate</div><div class="kc-value">30%</div><div class="kc-trend down">▼ Target: 55%</div><div class="kc-sub">SAP: OQUT → ORDR</div></div>
+    <div class="kc kc-rose" onclick="openModal('Stock Damage Rate','87%','rose','Critical: 87% of tile returns cite damage on arrival. Warehouse stacking height exceeded, foam padding removed to fit more stock. Immediate procedure change and palletisation training required.','OITM · ORTR')"><div class="kc-stripe"></div><div class="kc-icon">💥</div><div class="kc-label">Stock Damage Rate</div><div class="kc-value">87%</div><div class="kc-trend down">▼ CRITICAL</div><div class="kc-sub">SAP: ORTR — Urgent</div></div>
+    <div class="kc kc-lav" onclick="openModal('Inventory Turnover','23%','lav','Very slow rotation. Excess stock in premium imported range purchased 8 months ago. Promotional campaign to clear aged stock recommended before new season ordering begins.','OITM · OWTR')"><div class="kc-stripe"></div><div class="kc-icon">🔄</div><div class="kc-label">Inventory Turnover</div><div class="kc-value">23%</div><div class="kc-trend down">▼ Very Low</div><div class="kc-sub">SAP: OWTR</div></div>
+  </div>
+
+  <!-- TILES EXTRA VISUALS -->
+  <div class="g2 mt12">
+    <div class="card">
+      <div class="card-hd">Damage Returns by Tile Type <span class="sap-src">ORTR · OITM</span></div>
+      <svg viewBox="0 0 360 160" style="width:100%">
+        <line x1="30" y1="10" x2="30" y2="130" stroke="var(--border)" stroke-width="1"/>
+        <line x1="30" y1="130" x2="350" y2="130" stroke="var(--border)" stroke-width="1"/>
+        <g onclick="toast('Ceramic: 87% damage rate — most critical')"><rect x="40" y="37" width="38" height="93" rx="5" fill="var(--coral)" opacity=".6"/><rect x="40" y="37" width="16" height="93" rx="5" fill="var(--coral-deep)"/><text x="59" y="32" text-anchor="middle" font-size="9" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">87%</text><text x="59" y="143" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Ceramic</text></g>
+        <g onclick="toast('Porcelain: 72% damage rate')"><rect x="100" y="58" width="38" height="72" rx="5" fill="var(--rose)" opacity=".6"/><rect x="100" y="58" width="16" height="72" rx="5" fill="var(--rose-deep)"/><text x="119" y="53" text-anchor="middle" font-size="9" fill="var(--rose-deep)" font-weight="700" font-family="DM Sans">72%</text><text x="119" y="143" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Porcelain</text></g>
+        <g onclick="toast('Marble: 51% damage rate')"><rect x="160" y="79" width="38" height="51" rx="5" fill="var(--honey)" opacity=".6"/><rect x="160" y="79" width="16" height="51" rx="5" fill="var(--honey-deep)"/><text x="179" y="74" text-anchor="middle" font-size="9" fill="var(--honey-deep)" font-weight="700" font-family="DM Sans">51%</text><text x="179" y="143" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Marble</text></g>
+        <g onclick="toast('Mosaic: 34% damage rate')"><rect x="220" y="96" width="38" height="34" rx="5" fill="var(--sage)" opacity=".6"/><rect x="220" y="96" width="16" height="34" rx="5" fill="var(--sage-deep)"/><text x="239" y="91" text-anchor="middle" font-size="9" fill="var(--sage-deep)" font-weight="700" font-family="DM Sans">34%</text><text x="239" y="143" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Mosaic</text></g>
+        <g onclick="toast('Outdoor: 18% damage rate — best controlled')"><rect x="280" y="111" width="38" height="19" rx="5" fill="var(--mint)" opacity=".6"/><rect x="280" y="111" width="16" height="19" rx="5" fill="var(--mint-deep)"/><text x="299" y="106" text-anchor="middle" font-size="9" fill="var(--mint-deep)" font-weight="700" font-family="DM Sans">18%</text><text x="299" y="143" text-anchor="middle" font-size="9" fill="var(--ink3)" font-family="DM Sans">Outdoor</text></g>
+        <line x1="30" y1="46" x2="350" y2="46" stroke="var(--honey-deep)" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="353" y="49" font-size="7.5" fill="var(--honey-deep)" font-weight="700" font-family="DM Sans">T</text>
+      </svg>
+      <div style="margin-top:8px;padding:8px 10px;background:var(--coral-soft);border-radius:8px;border:1px solid var(--coral);font-size:10.5px;color:var(--coral-deep);">🔴 <strong>Root Cause:</strong> Stacking height exceeded — max 8 boxes per pallet. Review SOP immediately.</div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Project Pipeline — Quote → Order <span class="sap-src">OQUT → ORDR</span></div>
+      <div style="padding:8px 0">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:11px;font-weight:600;color:var(--ink3)"><span>STAGE</span><span>COUNT</span><span>VALUE</span><span>%</span></div>
+        <div onclick="toast('Quotes Issued: LKR 4.2M — 18 projects')" style="cursor:pointer;margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:500"><span>📋 Quotes Issued</span><span style="color:var(--sky-deep)">18</span><span style="color:var(--sky-deep)">LKR 4.2M</span><span style="color:var(--sky-deep)">100%</span></div>
+          <div style="height:8px;background:var(--canvas);border-radius:6px"><div style="width:100%;height:100%;background:linear-gradient(90deg,var(--sky),var(--sky-deep));border-radius:6px"></div></div>
+        </div>
+        <div onclick="toast('Negotiating: LKR 2.8M — 12 projects')" style="cursor:pointer;margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:500"><span>🤝 Negotiating</span><span style="color:var(--iris-deep)">12</span><span style="color:var(--iris-deep)">LKR 2.8M</span><span style="color:var(--iris-deep)">67%</span></div>
+          <div style="height:8px;background:var(--canvas);border-radius:6px"><div style="width:67%;height:100%;background:linear-gradient(90deg,var(--iris),var(--iris-deep));border-radius:6px"></div></div>
+        </div>
+        <div onclick="toast('Orders Confirmed: LKR 1.26M — 7 projects')" style="cursor:pointer;margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:500"><span>✅ Confirmed</span><span style="color:var(--honey-deep)">7</span><span style="color:var(--honey-deep)">LKR 1.26M</span><span style="color:var(--honey-deep)">30%</span></div>
+          <div style="height:8px;background:var(--canvas);border-radius:6px"><div style="width:30%;height:100%;background:linear-gradient(90deg,var(--honey),var(--honey-deep));border-radius:6px"></div></div>
+        </div>
+        <div onclick="toast('Delivered: LKR 0.63M — 3 projects')" style="cursor:pointer">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:500"><span>🚚 Delivered</span><span style="color:var(--sage-deep)">3</span><span style="color:var(--sage-deep)">LKR 0.63M</span><span style="color:var(--sage-deep)">15%</span></div>
+          <div style="height:8px;background:var(--canvas);border-radius:6px"><div style="width:15%;height:100%;background:linear-gradient(90deg,var(--sage),var(--sage-deep));border-radius:6px"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--honey-soft);border-radius:8px;border:1px solid var(--honey);font-size:10.5px;color:var(--honey-deep);">💡 <strong>Power BI:</strong> Funnel visual linked to SAP OQUT → ORDR conversion pipeline</div>
+    </div>
+  </div>
+  <div class="card mt12">
+    <div class="card-hd">Sq. Meter Sales by Zone — Showroom Layout <span class="sap-src">OINV · Manual Zone Map</span></div>
+    <div class="g3" style="gap:10px;margin-top:4px">
+      <div onclick="toast('Main Floor Zone: LKR 1.8M — 86% of target')" style="cursor:pointer;background:linear-gradient(135deg,var(--sage-soft),white);border:1.5px solid var(--sage);border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:22px">🟢</div><div style="font-size:13px;font-weight:700;color:var(--sage-deep);margin-top:6px">Main Floor</div><div style="font-size:24px;font-family:'DM Serif Display',serif;color:var(--sage-deep)">86%</div><div style="font-size:10px;color:var(--ink3)">LKR 1.8M</div>
+      </div>
+      <div onclick="toast('Premium Showroom: LKR 0.9M — 74% of target')" style="cursor:pointer;background:linear-gradient(135deg,var(--honey-soft),white);border:1.5px solid var(--honey);border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:22px">🟡</div><div style="font-size:13px;font-weight:700;color:var(--honey-deep);margin-top:6px">Premium Zone</div><div style="font-size:24px;font-family:'DM Serif Display',serif;color:var(--honey-deep)">74%</div><div style="font-size:10px;color:var(--ink3)">LKR 0.9M</div>
+      </div>
+      <div onclick="toast('Outdoor Display: LKR 0.22M — 48% of target — needs refresh')" style="cursor:pointer;background:linear-gradient(135deg,var(--coral-soft),white);border:1.5px solid var(--coral);border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:22px">🔴</div><div style="font-size:13px;font-weight:700;color:var(--coral-deep);margin-top:6px">Outdoor Area</div><div style="font-size:24px;font-family:'DM Serif Display',serif;color:var(--coral-deep)">48%</div><div style="font-size:10px;color:var(--ink3)">LKR 0.22M</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLUMBING -->
+<div class="page" id="pg-plumbing">
+  <div class="pg-head"><div><h1 style="color:var(--aqua-deep)">🚿 Plumbing Department</h1><p>Health Score: 58/100 · SAP: OINV, OITM, OIGE · Review Required</p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-plumbing"><button class="filter-btn on" onclick="setF(this,'fb-plumbing','MTD')">MTD</button><button class="filter-btn" onclick="setF(this,'fb-plumbing','YTD')">YTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button></div>
+  </div>
+  <div class="alert alert-r">🔴 <strong>SKU Availability only 29%</strong> — Emergency reorder required for pipe fittings, valve range and connector assortment <button class="btn btn-ghost btn-sm alert-action" onclick="toast('🛒 Emergency PO raised in SAP — Purchasing team notified')">Raise PO</button></div>
+  <div class="g3">
+    <div class="kc kc-coral" onclick="openModal('SKU Availability Rate','29%','coral','Only 29% of SKUs in stock. Critical shortage in pipe fittings (8mm–50mm range) and the entire valve range. 6 weeks of stock-outs leading to confirmed customer losses to competitors. Emergency reorder critical.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">📦</div><div class="kc-label">SKU Availability Rate</div><div class="kc-value">29%</div><div class="kc-trend down">▼ Critical Low</div><div class="kc-sub">SAP: OITM — Urgent</div></div>
+    <div class="kc kc-aqua" onclick="openModal('Sales per Staff','75%','aqua','Good staff productivity despite stock challenges. Top 3 staff achieving 90%+ of individual targets. The training programme launched in Q4 is showing positive results in conversion rates.','OINV · OHEM')"><div class="kc-stripe"></div><div class="kc-icon">👤</div><div class="kc-label">Sales per Staff</div><div class="kc-value">75%</div><div class="kc-trend up">▲ Good performance</div><div class="kc-sub">SAP: OHEM</div></div>
+    <div class="kc kc-honey" onclick="openModal('Fast-Moving Item Avail.','39%','honey','Only 39% of fast-moving essentials available (taps, connectors, push-fit fittings). These 47 SKUs generate 68% of department revenue — their absence is causing significant daily revenue loss.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">⚡</div><div class="kc-label">Fast-Moving Item Avail.</div><div class="kc-value">39%</div><div class="kc-trend down">▼ Major Revenue Impact</div><div class="kc-sub">SAP: OITM</div></div>
+    <div class="kc kc-peach" onclick="openModal('Customer Wait Time','38%','peach','38% of customers waiting more than 5 minutes for service. Staff allocation during peak hours (10am–12pm, 3pm–5pm) needs revisiting. Product knowledge gaps also slowing service times.','OSRT')"><div class="kc-stripe"></div><div class="kc-icon">⏱️</div><div class="kc-label">Customer Wait Time</div><div class="kc-value">38%</div><div class="kc-trend flat">→ Needs attention</div><div class="kc-sub">SAP: OSRT</div></div>
+    <div class="kc kc-rose" onclick="openModal('Stock Variance','30%','rose','30% discrepancy between SAP system and physical inventory. An urgent cycle count across all 4 warehouse locations is needed. Likely caused by unrecorded transfers and damaged stock not written off.','OIGE · OITM')"><div class="kc-stripe"></div><div class="kc-icon">📋</div><div class="kc-label">Stock Variance</div><div class="kc-value">30%</div><div class="kc-trend down">▼ Cycle Count Urgent</div><div class="kc-sub">SAP: OIGE</div></div>
+  </div>
+
+  <!-- PLUMBING EXTRA VISUALS -->
+  <div class="g2 mt12">
+    <div class="card">
+      <div class="card-hd">SKU Availability Heatmap by Category <span class="sap-src">OITM</span></div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px">
+        <div onclick="toast('Pipe Fittings: 12% availability — CRITICAL EMERGENCY PO required')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--coral-soft);border:1.5px solid var(--coral);border-radius:9px">
+          <div style="font-size:16px">🚨</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--coral-deep)">Pipe Fittings (8–50mm)</div><div style="height:6px;background:rgba(220,38,38,.15);border-radius:4px;margin-top:4px"><div style="width:12%;height:100%;background:var(--coral-deep);border-radius:4px"></div></div></div>
+          <div style="font-size:13px;font-weight:800;color:var(--coral-deep)">12%</div>
+        </div>
+        <div onclick="toast('Valve Range: 8% availability — CRITICAL')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--coral-soft);border:1.5px solid var(--coral);border-radius:9px">
+          <div style="font-size:16px">🚨</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--coral-deep)">Valve Range (Ball/Gate)</div><div style="height:6px;background:rgba(220,38,38,.15);border-radius:4px;margin-top:4px"><div style="width:8%;height:100%;background:var(--coral-deep);border-radius:4px"></div></div></div>
+          <div style="font-size:13px;font-weight:800;color:var(--coral-deep)">8%</div>
+        </div>
+        <div onclick="toast('Push-Fit Connectors: 39% availability — Low')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--honey-soft);border:1.5px solid var(--honey);border-radius:9px">
+          <div style="font-size:16px">⚠️</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--honey-deep)">Push-Fit Connectors</div><div style="height:6px;background:rgba(217,119,6,.15);border-radius:4px;margin-top:4px"><div style="width:39%;height:100%;background:var(--honey-deep);border-radius:4px"></div></div></div>
+          <div style="font-size:13px;font-weight:800;color:var(--honey-deep)">39%</div>
+        </div>
+        <div onclick="toast('Taps and Mixers: 54% availability — Moderate')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--sky-soft);border:1.5px solid var(--sky);border-radius:9px">
+          <div style="font-size:16px">ℹ️</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--sky-deep)">Taps & Mixers</div><div style="height:6px;background:rgba(59,130,246,.15);border-radius:4px;margin-top:4px"><div style="width:54%;height:100%;background:var(--sky-deep);border-radius:4px"></div></div></div>
+          <div style="font-size:13px;font-weight:800;color:var(--sky-deep)">54%</div>
+        </div>
+        <div onclick="toast('Bathroom Accessories: 78% availability — Good')" style="cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--sage-soft);border:1.5px solid var(--sage);border-radius:9px">
+          <div style="font-size:16px">✅</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--sage-deep)">Bathroom Accessories</div><div style="height:6px;background:rgba(22,163,74,.15);border-radius:4px;margin-top:4px"><div style="width:78%;height:100%;background:var(--sage-deep);border-radius:4px"></div></div></div>
+          <div style="font-size:13px;font-weight:800;color:var(--sage-deep)">78%</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Customer Wait Time by Hour <span class="sap-src">OSRT · Time Log</span></div>
+      <svg viewBox="0 0 280 160" style="width:100%">
+        <line x1="26" y1="10" x2="26" y2="120" stroke="var(--border)" stroke-width="1"/>
+        <line x1="26" y1="120" x2="274" y2="120" stroke="var(--border)" stroke-width="1"/>
+        <line x1="26" y1="40" x2="274" y2="40" stroke="var(--coral-deep)" stroke-width="1" stroke-dasharray="4,3" opacity=".5"/>
+        <text x="275" y="43" font-size="7" fill="var(--coral-deep)" font-family="DM Sans">5min</text>
+        <g onclick="toast('9am: avg 2.1 min wait')"><rect x="34" y="93" width="18" height="27" rx="4" fill="var(--sage-deep)" opacity=".7"/><text x="43" y="133" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">9am</text></g>
+        <g onclick="toast('10am: avg 6.4 min wait — PEAK')"><rect x="60" y="32" width="18" height="88" rx="4" fill="var(--coral-deep)" opacity=".8"/><text x="69" y="133" text-anchor="middle" font-size="8" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">10am</text></g>
+        <g onclick="toast('11am: avg 7.1 min wait — PEAK')"><rect x="86" y="26" width="18" height="94" rx="4" fill="var(--coral-deep)"/><text x="95" y="133" text-anchor="middle" font-size="8" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">11am</text></g>
+        <g onclick="toast('12pm: avg 4.8 min wait')"><rect x="112" y="55" width="18" height="65" rx="4" fill="var(--honey-deep)" opacity=".7"/><text x="121" y="133" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">12pm</text></g>
+        <g onclick="toast('1pm: avg 2.9 min wait')"><rect x="138" y="80" width="18" height="40" rx="4" fill="var(--sage-deep)" opacity=".6"/><text x="147" y="133" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">1pm</text></g>
+        <g onclick="toast('2pm: avg 2.2 min wait')"><rect x="164" y="88" width="18" height="32" rx="4" fill="var(--sage-deep)" opacity=".7"/><text x="173" y="133" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">2pm</text></g>
+        <g onclick="toast('3pm: avg 5.9 min wait — PEAK')"><rect x="190" y="40" width="18" height="80" rx="4" fill="var(--coral-deep)" opacity=".8"/><text x="199" y="133" text-anchor="middle" font-size="8" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">3pm</text></g>
+        <g onclick="toast('4pm: avg 6.2 min wait — PEAK')"><rect x="216" y="38" width="18" height="82" rx="4" fill="var(--coral-deep)" opacity=".9"/><text x="225" y="133" text-anchor="middle" font-size="8" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">4pm</text></g>
+        <g onclick="toast('5pm: avg 3.4 min wait')"><rect x="242" y="74" width="18" height="46" rx="4" fill="var(--honey-deep)" opacity=".6"/><text x="251" y="133" text-anchor="middle" font-size="8" fill="var(--ink4)" font-family="DM Sans">5pm</text></g>
+      </svg>
+      <div style="font-size:9.5px;color:var(--coral-deep);font-weight:600;text-align:center;margin-top:4px;">Peak hours: 10–11am and 3–4pm. Recommend +1 staff during these windows.</div>
+    </div>
+  </div>
+  <div class="card mt12">
+    <div class="card-hd">Fast-Moving Items — Stockout Impact Analysis <span class="sap-src">OINV · OITM</span></div>
+    <table class="tbl">
+      <thead><tr><th>Item Code</th><th>Description</th><th>Avg Daily Sales (LKR)</th><th>Days Out of Stock</th><th>Est. Revenue Lost</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr onclick="toast('PL-4410: 38 days OOS — LKR 152,000 lost')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--aqua-deep)">PL-4410</td><td>15mm Copper Pipe (3m)</td><td>LKR 4,000</td><td style="color:var(--coral-deep);font-weight:700">38 days</td><td style="color:var(--coral-deep);font-weight:700">LKR 152,000</td><td><span class="pill pill-r">OOS</span></td><td onclick="event.stopPropagation()"><button class="btn btn-rose btn-xs" onclick="toast('🚨 Emergency PO created for PL-4410')">Emergency PO</button></td></tr>
+        <tr onclick="toast('PL-0821: 24 days OOS — LKR 86,400 lost')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--aqua-deep)">PL-0821</td><td>Ball Valve 20mm</td><td>LKR 3,600</td><td style="color:var(--coral-deep);font-weight:700">24 days</td><td style="color:var(--coral-deep);font-weight:700">LKR 86,400</td><td><span class="pill pill-r">OOS</span></td><td onclick="event.stopPropagation()"><button class="btn btn-rose btn-xs" onclick="toast('🚨 Emergency PO created for PL-0821')">Emergency PO</button></td></tr>
+        <tr onclick="toast('PL-3300: 11 days OOS — LKR 27,500 lost')"><td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--aqua-deep)">PL-3300</td><td>Push-Fit 22mm Elbow</td><td>LKR 2,500</td><td style="color:var(--honey-deep);font-weight:700">11 days</td><td style="color:var(--honey-deep);font-weight:700">LKR 27,500</td><td><span class="pill pill-y">Low</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('📋 Standard PO created for PL-3300')">Reorder</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ELECTRICAL -->
+<div class="page" id="pg-electrical">
+  <div class="pg-head"><div><h1 style="color:var(--iris-deep)">⚡ Electrical Department</h1><p>Combined Retail + Wholesale · Health Score: 63/100 · Review Required</p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-elec"><button class="filter-btn on" onclick="setF(this,'fb-elec','MTD')">MTD</button><button class="filter-btn" onclick="setF(this,'fb-elec','YTD')">YTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button><button class="btn btn-sky btn-sm" onclick="toast('📤 Electrical combined report exported')">Export</button></div>
+  </div>
+  <div class="tabs" id="elec-tabs">
+    <button class="tab on" onclick="showTab(this,'elec-r','elec-tabs')">🏪 Retail</button>
+    <button class="tab" onclick="showTab(this,'elec-w','elec-tabs')">🏭 Wholesale</button>
+    <button class="tab" onclick="showTab(this,'elec-c','elec-tabs')">📊 Combined</button>
+  </div>
+  <div id="elec-r">
+    <div class="g4">
+      <div class="kc kc-coral" onclick="openModal('SKU Availability (Retail)','25%','coral','Only 25% availability in retail. Switchgear and cable ranges are the most affected. Core range partially stocked. A full SKU audit and supplier lead-time review is critical.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">📦</div><div class="kc-label">SKU Availability</div><div class="kc-value">25%</div><div class="kc-trend down">▼ Critical</div></div>
+      <div class="kc kc-rose" onclick="openModal('Sales per Staff (Retail)','22%','rose','Below the 35% benchmark. Training gap in product knowledge identified. Two new hires onboarding taking longer than planned due to product complexity in the electrical range.','OINV · OHEM')"><div class="kc-stripe"></div><div class="kc-icon">👤</div><div class="kc-label">Sales per Staff</div><div class="kc-value">22%</div><div class="kc-trend down">▼ Below benchmark</div></div>
+      <div class="kc kc-sage" onclick="openModal('Fast-Moving Item Avail.','70%','sage','Good: 70% availability for fast-movers — light switches, sockets, LED bulbs. Core range well stocked. This is the main revenue driver and must be protected.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">⚡</div><div class="kc-label">Fast-Moving Avail.</div><div class="kc-value">70%</div><div class="kc-trend up">▲ Good</div></div>
+      <div class="kc kc-honey" onclick="openModal('Customer Wait Time','33%','honey','33% of customers waiting over 5 minutes. Queue management system recommended for peak hours. Self-service display for standard products could reduce wait times significantly.','OSRT')"><div class="kc-stripe"></div><div class="kc-icon">⏱️</div><div class="kc-label">Customer Wait Time</div><div class="kc-value">33%</div><div class="kc-trend flat">→ Manageable</div></div>
+    </div>
+  </div>
+  <div id="elec-w" style="display:none">
+    <div class="g4">
+      <div class="kc kc-sage" onclick="openModal('Hi-Margin Product Sales','54%','sage','54% of wholesale sales from high-margin lines. Industrial switchgear and smart home products driving margin. Recommend focused sales push on these lines in next 30 days.','OINV')"><div class="kc-stripe"></div><div class="kc-icon">💎</div><div class="kc-label">Hi-Margin Sales</div><div class="kc-value">54%</div><div class="kc-trend up">▲ Growing</div></div>
+      <div class="kc kc-coral" onclick="openModal('SKU Turnover (Wholesale)','23%','coral','Slow turnover on specialty cable and industrial switchgear. Min/max reorder levels need recalibration in SAP for 34 affected SKUs.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">🔄</div><div class="kc-label">SKU Turnover</div><div class="kc-value">23%</div><div class="kc-trend down">▼ Slow</div></div>
+      <div class="kc kc-honey" onclick="openModal('Warranty Returns','26%','honey','26% of high-value items returned under warranty. Legrand (18%) and Schneider (30%) are the main brands. Supplier claims process active. Quality pre-inspection on receipt recommended.','ORTR')"><div class="kc-stripe"></div><div class="kc-icon">↩️</div><div class="kc-label">Warranty Returns</div><div class="kc-value">26%</div><div class="kc-trend flat">→ Monitor</div></div>
+      <div class="kc kc-iris" onclick="openModal('Sales per Transaction','+28%','iris','Average transaction value up 28% year-on-year. Smart home upselling programme working well. Bundling strategy contributing to basket size growth.','OINV · ORDR')"><div class="kc-stripe"></div><div class="kc-icon">🛒</div><div class="kc-label">Sales per Transaction</div><div class="kc-value">+28%</div><div class="kc-trend up">▲ Strong growth</div></div>
+    </div>
+  </div>
+  <div id="elec-c" style="display:none">
+    <div class="card"><div class="card-hd">Combined Electrical Revenue — 6 Month Trend <span class="sap-src">OINV</span></div>
+      <svg viewBox="0 0 500 150" style="width:100%"><line x1="30" y1="10" x2="30" y2="130" stroke="var(--border)" stroke-width="1"/><line x1="30" y1="130" x2="490" y2="130" stroke="var(--border)" stroke-width="1"/><polyline points="30,105 118,88 206,96 294,72 382,60 470,52" fill="none" stroke="var(--iris-deep)" stroke-width="2.5" stroke-linecap="round"/><polyline points="30,105 118,88 206,96 294,72 382,60 470,52 470,130 30,130" fill="rgba(109,40,217,.06)"/><polyline points="30,115 118,108 206,112 294,100 382,90 470,84" fill="none" stroke="var(--iris)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4"/><circle cx="30" cy="105" r="4" fill="var(--iris-deep)"/><circle cx="118" cy="88" r="4" fill="var(--iris-deep)"/><circle cx="206" cy="96" r="4" fill="var(--iris-deep)"/><circle cx="294" cy="72" r="4" fill="var(--iris-deep)"/><circle cx="382" cy="60" r="4" fill="var(--iris-deep)"/><circle cx="470" cy="52" r="4" fill="var(--iris-deep)"/><text x="30" y="143" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Oct</text><text x="118" y="143" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Nov</text><text x="206" y="143" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Dec</text><text x="294" y="143" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Jan</text><text x="382" y="143" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Feb</text><text x="470" y="143" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Mar</text></svg>
+      <div style="display:flex;gap:14px;margin-top:8px"><div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)"><div style="width:10px;height:2px;background:var(--iris-deep)"></div>Retail</div><div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)"><div style="width:10px;height:2px;background:var(--iris);border-top:1.5px dashed var(--iris)"></div>Wholesale</div></div>
+    </div>
+  </div>
+
+  <!-- ELECTRICAL EXTRA VISUAL — BRAND WARRANTY -->
+  <div class="card mt12">
+    <div class="card-hd">Warranty Returns by Brand <span class="sap-src">ORTR · OSRN</span></div>
+    <div class="g4" style="gap:10px">
+      <div onclick="toast('Schneider: 30% warranty return rate — highest. Pre-receipt quality check recommended')" style="cursor:pointer;text-align:center;background:var(--coral-soft);border:1.5px solid var(--coral);border-radius:12px;padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--coral-deep)">Schneider</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--coral-deep)">30%</div>
+        <div style="font-size:9.5px;color:var(--ink3)">High returns</div>
+        <div style="height:6px;background:rgba(220,38,38,.15);border-radius:4px;margin-top:8px"><div style="width:30%;height:100%;background:var(--coral-deep);border-radius:4px"></div></div>
+      </div>
+      <div onclick="toast('Legrand: 18% warranty return rate')" style="cursor:pointer;text-align:center;background:var(--honey-soft);border:1.5px solid var(--honey);border-radius:12px;padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--honey-deep)">Legrand</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--honey-deep)">18%</div>
+        <div style="font-size:9.5px;color:var(--ink3)">Moderate</div>
+        <div style="height:6px;background:rgba(217,119,6,.15);border-radius:4px;margin-top:8px"><div style="width:18%;height:100%;background:var(--honey-deep);border-radius:4px"></div></div>
+      </div>
+      <div onclick="toast('ABB: 9% warranty return rate — Good')" style="cursor:pointer;text-align:center;background:var(--sky-soft);border:1.5px solid var(--sky);border-radius:12px;padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--sky-deep)">ABB</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--sky-deep)">9%</div>
+        <div style="font-size:9.5px;color:var(--ink3)">Acceptable</div>
+        <div style="height:6px;background:rgba(59,130,246,.15);border-radius:4px;margin-top:8px"><div style="width:9%;height:100%;background:var(--sky-deep);border-radius:4px"></div></div>
+      </div>
+      <div onclick="toast('Clipsal: 4% warranty return rate — Excellent')" style="cursor:pointer;text-align:center;background:var(--sage-soft);border:1.5px solid var(--sage);border-radius:12px;padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--sage-deep)">Clipsal</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--sage-deep)">4%</div>
+        <div style="font-size:9.5px;color:var(--ink3)">Low returns</div>
+        <div style="height:6px;background:rgba(22,163,74,.15);border-radius:4px;margin-top:8px"><div style="width:4%;height:100%;background:var(--sage-deep);border-radius:4px"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAINTS -->
+<div class="page" id="pg-paints">
+  <div class="pg-head"><div><h1 style="color:var(--rose-deep)">🎨 Paints Department</h1><p>Health Score: 42/100 · SAP: OINV, OITM · <strong style="color:var(--coral-deep)">Critical — Immediate Action</strong></p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-paints"><button class="filter-btn on" onclick="setF(this,'fb-paints','MTD')">MTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button><button class="btn btn-rose btn-sm" onclick="toast('🚨 Critical alert escalated to Operations Manager')">🚨 Escalate</button></div>
+  </div>
+  <div class="alert alert-r">🔴 <strong>Tinting Machine Uptime at 14%</strong> — 2 of 3 machines non-functional. Estimated revenue loss: 35% of monthly potential. Parts ETA: 7 days. <button class="btn btn-ghost btn-sm alert-action" onclick="toast('🔧 Maintenance team dispatched — Ticket #PM2026-047 raised')">Dispatch Maintenance</button></div>
+  <div class="g4">
+    <div class="kc kc-rose" onclick="openModal('Paint Mixing Orders','25%','rose','Only 25% of mixing order capacity being utilised due to machine downtime. Customers are actively redirecting to competitors. A temporary mixing service arrangement with a sister branch is recommended immediately.','OINV · OPRQ')"><div class="kc-stripe"></div><div class="kc-icon">🎨</div><div class="kc-label">Paint Mixing Orders</div><div class="kc-value">25%</div><div class="kc-trend down">▼ Machine Issues</div><div class="kc-sub">SAP: OINV</div></div>
+    <div class="kc kc-coral" onclick="openModal('Sales per Color Category','24%','coral','Sales at 24% of target across all color categories. Interior emulsions performing best (34%). Industrial coatings most impacted (8% of target) due to machine failure. Wood stains and primers also suffering.','OINV')"><div class="kc-stripe"></div><div class="kc-icon">🖌️</div><div class="kc-label">Sales / Color Category</div><div class="kc-value">24%</div><div class="kc-trend down">▼ Far Below Target</div><div class="kc-sub">SAP: OINV</div></div>
+    <div class="kc kc-honey" onclick="openModal('Stock Expiry Control','25%','honey','25% of paint stock approaching expiry (within 60 days). Shelf-life management process inadequate. Immediate markdown strategy for at-risk stock required to minimise write-offs.','OITM · OIBT')"><div class="kc-stripe"></div><div class="kc-icon">📅</div><div class="kc-label">Stock Expiry Control</div><div class="kc-value">25%</div><div class="kc-trend down">▼ Write-off Risk</div><div class="kc-sub">SAP: OIBT</div></div>
+    <div class="kc kc-coral" onclick="openModal('Tinting Machine Uptime','14%','coral','CRITICAL: Only 14% uptime. Machine 1: Belt failure (parts ordered). Machine 2: Software fault (IT on-site Friday). Machine 3: Operational but at 50% capacity. Full recovery expected in 7–10 days.','Maintenance Log')"><div class="kc-stripe"></div><div class="kc-icon">⚙️</div><div class="kc-label">Tinting Machine Uptime</div><div class="kc-value">14%</div><div class="kc-trend down">▼ CRITICAL</div><div class="kc-sub">Maintenance Ticket</div></div>
+  </div>
+
+  <!-- PAINTS EXTRA VISUALS -->
+  <div class="g2 mt12">
+    <div class="card">
+      <div class="card-hd">Sales by Colour Category — Treemap View <span class="sap-src">OINV · OITM</span></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:4px;margin-top:8px;border-radius:12px;overflow:hidden;">
+        <div onclick="toast('Interior Emulsion: LKR 320K — 34% of target. Best performing category')" style="cursor:pointer;background:linear-gradient(135deg,var(--sky-soft),#dbeafe);padding:20px 14px;border:1px solid var(--sky);transition:all .2s" onmouseenter="this.style.filter='brightness(0.95)'" onmouseleave="this.style.filter=''">
+          <div style="font-size:11px;font-weight:700;color:var(--sky-deep)">Interior Emulsion</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--sky-deep)">34%</div>
+          <div style="font-size:9.5px;color:var(--ink3)">LKR 320K · Best</div>
+        </div>
+        <div onclick="toast('Exterior Weathershield: LKR 140K — 28% of target')" style="cursor:pointer;background:linear-gradient(135deg,var(--honey-soft),#fef3c7);padding:14px;border:1px solid var(--honey)" onmouseenter="this.style.filter='brightness(0.95)'" onmouseleave="this.style.filter=''">
+          <div style="font-size:10px;font-weight:700;color:var(--honey-deep)">Exterior</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--honey-deep)">28%</div>
+          <div style="font-size:9px;color:var(--ink3)">LKR 140K</div>
+        </div>
+        <div onclick="toast('Primers & Undercoats: LKR 98K — 22% of target')" style="cursor:pointer;background:linear-gradient(135deg,var(--lav-soft),#ede9fe);padding:14px;border:1px solid var(--lav)" onmouseenter="this.style.filter='brightness(0.95)'" onmouseleave="this.style.filter=''">
+          <div style="font-size:10px;font-weight:700;color:var(--lav-deep)">Primers</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--lav-deep)">22%</div>
+          <div style="font-size:9px;color:var(--ink3)">LKR 98K</div>
+        </div>
+        <div onclick="toast('Wood Stains: LKR 42K — 16% of target')" style="cursor:pointer;background:linear-gradient(135deg,var(--peach-soft),#ffedd5);padding:12px;border:1px solid var(--peach)" onmouseenter="this.style.filter='brightness(0.95)'" onmouseleave="this.style.filter=''">
+          <div style="font-size:10px;font-weight:700;color:var(--peach-deep)">Wood Stains</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--peach-deep)">16%</div>
+          <div style="font-size:9px;color:var(--ink3)">LKR 42K</div>
+        </div>
+        <div onclick="toast('Industrial Coatings: LKR 9K — 8% of target. Most impacted by machine downtime')" style="cursor:pointer;background:linear-gradient(135deg,var(--coral-soft),#fee2e2);padding:12px;border:1px solid var(--coral);grid-column:span 2" onmouseenter="this.style.filter='brightness(0.95)'" onmouseleave="this.style.filter=''">
+          <div style="font-size:10px;font-weight:700;color:var(--coral-deep)">Industrial Coatings — Machine Dependent 🔴</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--coral-deep)">8%</div>
+          <div style="font-size:9px;color:var(--ink3)">LKR 9K · Most impacted by tinting machine downtime</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Tinting Machine Status <span class="sap-src">Maintenance Log</span></div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+        <div onclick="toast('Machine 1: Belt Failure — Parts ETA 5 days. Est. repair cost LKR 28,000')" style="cursor:pointer;background:var(--coral-soft);border:1.5px solid var(--coral);border-radius:12px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="font-size:13px;font-weight:700;color:var(--coral-deep)">⚙️ Machine 1</div>
+            <span class="pill pill-r">OFFLINE</span>
+          </div>
+          <div style="font-size:11px;color:var(--coral-deep)"><strong>Fault:</strong> Belt failure — drive unit</div>
+          <div style="font-size:10.5px;color:var(--ink3);margin-top:3px">Parts ETA: 5 days · Est. repair: LKR 28,000</div>
+        </div>
+        <div onclick="toast('Machine 2: Software fault — IT team on-site Friday. 0% capacity')" style="cursor:pointer;background:var(--coral-soft);border:1.5px solid var(--coral);border-radius:12px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="font-size:13px;font-weight:700;color:var(--coral-deep)">⚙️ Machine 2</div>
+            <span class="pill pill-r">OFFLINE</span>
+          </div>
+          <div style="font-size:11px;color:var(--coral-deep)"><strong>Fault:</strong> Software calibration error</div>
+          <div style="font-size:10.5px;color:var(--ink3);margin-top:3px">IT on-site: Friday · Est. recovery: 3 days</div>
+        </div>
+        <div onclick="toast('Machine 3: Running at 50% capacity — dispenser nozzle partially blocked')" style="cursor:pointer;background:var(--honey-soft);border:1.5px solid var(--honey);border-radius:12px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="font-size:13px;font-weight:700;color:var(--honey-deep)">⚙️ Machine 3</div>
+            <span class="pill pill-y">50% CAP</span>
+          </div>
+          <div style="font-size:11px;color:var(--honey-deep)"><strong>Issue:</strong> Nozzle partially blocked</div>
+          <div style="font-size:10.5px;color:var(--ink3);margin-top:3px">Cleaning scheduled today · Est. full recovery: 2 days</div>
+        </div>
+      </div>
+      <button class="btn btn-rose btn-sm" style="width:100%;justify-content:center;margin-top:12px" onclick="toast('🚨 Maintenance escalation sent to Operations Manager + Board summary emailed')">🚨 Escalate to Management</button>
+    </div>
+  </div>
+  <div class="card mt12">
+    <div class="card-hd">Paint Stock Expiry Monitor <span class="sap-src">OIBT · Batch Tracking</span></div>
+    <table class="tbl">
+      <thead><tr><th>Product</th><th>Batch</th><th>Qty (L)</th><th>Expiry Date</th><th>Days Left</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr onclick="toast('Dulux White 20L: 480L expiring in 12 days — markdown immediately')"><td>Dulux White Emulsion 20L</td><td style="font-family:'DM Mono',monospace;font-size:10px">B2024-0118</td><td>480</td><td>Mar 25, 2026</td><td><span style="color:var(--coral-deep);font-weight:700">12 days</span></td><td onclick="event.stopPropagation()"><button class="btn btn-rose btn-xs" onclick="toast('💰 Markdown -25% applied to Dulux White batch B2024-0118')">Markdown</button></td></tr>
+        <tr onclick="toast('Nippon Weathershield: 220L expiring in 28 days')"><td>Nippon Weathershield 5L</td><td style="font-family:'DM Mono',monospace;font-size:10px">B2024-0204</td><td>220</td><td>Apr 10, 2026</td><td><span style="color:var(--honey-deep);font-weight:700">28 days</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('📢 Promotion created for Nippon Weathershield')">Promote</button></td></tr>
+        <tr onclick="toast('ICI Primer: 140L expiring in 44 days')"><td>ICI Primer White 4L</td><td style="font-family:'DM Mono',monospace;font-size:10px">B2024-0312</td><td>140</td><td>Apr 26, 2026</td><td><span style="color:var(--honey-deep);font-weight:700">44 days</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('📢 Bundle offer created for ICI Primer')">Bundle</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FASTENERS -->
+<div class="page" id="pg-fasteners">
+  <div class="pg-head"><div><h1 style="color:var(--peach-deep)">🔩 Fasteners Department</h1><p>Health Score: 57/100 · SAP: OINV, OITM, OWHS</p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-fast"><button class="filter-btn on" onclick="setF(this,'fb-fast','MTD')">MTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button></div>
+  </div>
+  <div class="g4">
+    <div class="kc kc-peach" onclick="openModal('SKU Availability','83%','peach','Excellent SKU availability. Core fastener range fully stocked. Specialty stainless bolts slightly low at 68%. Auto-replenishment rules in SAP working well for standard range.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">📦</div><div class="kc-label">SKU Availability</div><div class="kc-value">83%</div><div class="kc-trend up">▲ Strong</div></div>
+    <div class="kc kc-honey" onclick="openModal('Sales per Bin','35%','honey','Revenue per bin location at 35% of target. Bin layout optimisation study commissioned. Upsell prompts and companion product placement could significantly improve this metric.','OINV · OWHS')"><div class="kc-stripe"></div><div class="kc-icon">🗃️</div><div class="kc-label">Sales per Bin</div><div class="kc-value">35%</div><div class="kc-trend flat">→ Below target</div></div>
+    <div class="kc kc-coral" onclick="openModal('Bulk Pack Sales','25%','coral','Bulk pack promotion not hitting targets. Customer preference strongly for individual items (price transparency). Pricing restructure and value-communication on bulk packs recommended.','OINV')"><div class="kc-stripe"></div><div class="kc-icon">📦</div><div class="kc-label">Bulk Pack Sales</div><div class="kc-value">25%</div><div class="kc-trend down">▼ Promo Needed</div></div>
+    <div class="kc kc-peach" onclick="openModal('Shrinkage Rate','46%','peach','46% shrinkage is high for this category. CCTV review suggests both customer and staff pilferage. Bin access controls, improved security mirrors, and monthly physical counts recommended.','OIGE · OITM')"><div class="kc-stripe"></div><div class="kc-icon">📉</div><div class="kc-label">Shrinkage Rate</div><div class="kc-value">46%</div><div class="kc-trend down">▼ Investigate</div></div>
+  </div>
+
+  <!-- FASTENERS EXTRA VISUALS -->
+  <div class="g2 mt12">
+    <div class="card">
+      <div class="card-hd">Shrinkage Trend — Monthly <span class="sap-src">OIGE · OITM</span></div>
+      <svg viewBox="0 0 280 150" style="width:100%">
+        <line x1="26" y1="10" x2="26" y2="110" stroke="var(--border)" stroke-width="1"/>
+        <line x1="26" y1="110" x2="274" y2="110" stroke="var(--border)" stroke-width="1"/>
+        <line x1="26" y1="56" x2="274" y2="56" stroke="var(--honey-deep)" stroke-width="1" stroke-dasharray="4,3" opacity=".6"/>
+        <text x="275" y="59" font-size="7" fill="var(--honey-deep)" font-family="DM Sans">30%T</text>
+        <polyline points="26,60 62,54 98,58 134,48 170,44 206,50 242,41" fill="none" stroke="var(--peach-deep)" stroke-width="2.5" stroke-linecap="round"/>
+        <polyline points="26,60 62,54 98,58 134,48 170,44 206,50 242,41 242,110 26,110" fill="rgba(234,88,12,.06)"/>
+        <circle cx="26" cy="60" r="4" fill="var(--peach-deep)"/>
+        <circle cx="62" cy="54" r="4" fill="var(--peach-deep)"/>
+        <circle cx="98" cy="58" r="4" fill="var(--peach-deep)"/>
+        <circle cx="134" cy="48" r="4" fill="var(--peach-deep)"/>
+        <circle cx="170" cy="44" r="4" fill="var(--peach-deep)"/>
+        <circle cx="206" cy="50" r="4" fill="var(--peach-deep)"/>
+        <circle cx="242" cy="41" r="5" fill="var(--peach-deep)"/>
+        <text x="26" y="123" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Oct</text>
+        <text x="62" y="123" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Nov</text>
+        <text x="98" y="123" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Dec</text>
+        <text x="134" y="123" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Jan</text>
+        <text x="170" y="123" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Feb</text>
+        <text x="206" y="123" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Mar</text>
+      </svg>
+      <div style="margin-top:8px;padding:8px 10px;background:var(--peach-soft);border-radius:8px;border:1px solid var(--peach);font-size:10.5px;color:var(--peach-deep);">⚠️ <strong>Shrinkage worsening (+8% over 6 months)</strong> — CCTV audit + bin access controls recommended</div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Revenue per Bin Location <span class="sap-src">OINV · OWHS</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+        <div onclick="toast('Zone A (Premium Bolts): LKR 42,000/month — 68% of bin revenue')" style="cursor:pointer;padding:9px 12px;background:var(--sage-soft);border:1.5px solid var(--sage);border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600;color:var(--sage-deep)">Zone A — Premium Bolts</span><span style="font-size:14px;font-weight:700;color:var(--sage-deep)">LKR 42K</span></div>
+        <div onclick="toast('Zone B (Nuts & Washers): LKR 28,000/month')" style="cursor:pointer;padding:9px 12px;background:var(--sky-soft);border:1.5px solid var(--sky);border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600;color:var(--sky-deep)">Zone B — Nuts & Washers</span><span style="font-size:14px;font-weight:700;color:var(--sky-deep)">LKR 28K</span></div>
+        <div onclick="toast('Zone C (Anchors & Rawl): LKR 19,000/month')" style="cursor:pointer;padding:9px 12px;background:var(--iris-soft);border:1.5px solid var(--iris);border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600;color:var(--iris-deep)">Zone C — Anchors</span><span style="font-size:14px;font-weight:700;color:var(--iris-deep)">LKR 19K</span></div>
+        <div onclick="toast('Zone D (Screws Bulk): LKR 9,000/month — lowest — optimise bin layout')" style="cursor:pointer;padding:9px 12px;background:var(--honey-soft);border:1.5px solid var(--honey);border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600;color:var(--honey-deep)">Zone D — Screws Bulk</span><span style="font-size:14px;font-weight:700;color:var(--honey-deep)">LKR 9K</span></div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--lav-soft);border-radius:8px;border:1px solid var(--lav);font-size:10.5px;color:var(--lav-deep);">💡 Companion product placement (bolt+washer bundles at Zone A) could +22% Zone A revenue</div>
+    </div>
+  </div>
+</div>
+
+<!-- COD -->
+<div class="page" id="pg-cod">
+  <div class="pg-head"><div><h1 style="color:var(--aqua-deep)">🚚 COD — Cash on Delivery</h1><p>Health Score: 63/100 · SAP: ODLN, OPCH, ORCT · Delivery Operations</p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-cod"><button class="filter-btn on" onclick="setF(this,'fb-cod','MTD')">MTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button></div>
+  </div>
+  <div class="alert alert-r">🔴 <strong>COD Collection Rate at 10%</strong> — Cash flow risk. POS device training for drivers required urgently. <button class="btn btn-ghost btn-sm alert-action" onclick="toast('📱 Driver POS training session scheduled for Monday')">Schedule Training</button></div>
+  <div class="g4">
+    <div class="kc kc-aqua" onclick="openModal('Delivery Time Compliance','78%','aqua','78% of deliveries arrive within the promised time window. Route optimisation software has improved urban routes. Rural routes still underperforming. Suggest dynamic routing for rural deliveries.','ODLN')"><div class="kc-stripe"></div><div class="kc-icon">✅</div><div class="kc-label">Delivery Time Compliance</div><div class="kc-value">78%</div><div class="kc-trend up">▲ Improving</div></div>
+    <div class="kc kc-coral" onclick="openModal('COD Collection Rate','10%','coral','Critical: Only 10% of COD orders collecting payment successfully at delivery. Main failures: POS device issues (45%), customer not having cash (30%), driver reluctance to request payment (25%). Immediate driver training required.','ORCT · ODLN')"><div class="kc-stripe"></div><div class="kc-icon">💳</div><div class="kc-label">COD Collection Rate</div><div class="kc-value">10%</div><div class="kc-trend down">▼ CRITICAL</div></div>
+    <div class="kc kc-honey" onclick="openModal('Delivery Cost per Order','27%','honey','Delivery cost at 27% of order value, well above the 18% target. Route consolidation (batching nearby deliveries) and load optimisation could reduce this to approximately 19% within 60 days.','OPCH · ODLN')"><div class="kc-stripe"></div><div class="kc-icon">💰</div><div class="kc-label">Delivery Cost per Order</div><div class="kc-value">27%</div><div class="kc-trend flat">→ Optimise routes</div></div>
+    <div class="kc kc-rose" onclick="openModal('Failed Delivery Rate','25%','rose','1 in 4 deliveries fails first attempt. Reasons: customer not home 60%, wrong address 25%, access issues 15%. Pre-delivery customer SMS notifications expected to reduce this by 40%.','ODLN')"><div class="kc-stripe"></div><div class="kc-icon">❌</div><div class="kc-label">Failed Delivery Rate</div><div class="kc-value">25%</div><div class="kc-trend down">▼ High cost impact</div></div>
+  </div>
+  <div class="g2 mt12">
+    <div class="card"><div class="card-hd">Delivery Success vs Failure <span class="sap-src">ODLN</span></div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:32px;padding:18px 0">
+        <div class="ring-wrap"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="none" stroke="var(--canvas)" stroke-width="12"/><circle cx="45" cy="45" r="36" fill="none" stroke="var(--aqua-deep)" stroke-width="12" stroke-dasharray="169.65 226.19" stroke-dashoffset="56.55" stroke-linecap="round" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="var(--aqua-deep)" font-family="DM Serif Display">75%</text></svg><span class="ring-lbl">On-Time Delivery</span></div>
+        <div class="ring-wrap"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="none" stroke="var(--canvas)" stroke-width="12"/><circle cx="45" cy="45" r="36" fill="none" stroke="var(--coral-deep)" stroke-width="12" stroke-dasharray="56.55 226.19" stroke-dashoffset="56.55" stroke-linecap="round" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="var(--coral-deep)" font-family="DM Serif Display">25%</text></svg><span class="ring-lbl">Failed Deliveries</span></div>
+        <div class="ring-wrap"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="none" stroke="var(--canvas)" stroke-width="12"/><circle cx="45" cy="45" r="36" fill="none" stroke="var(--rose-deep)" stroke-width="12" stroke-dasharray="22.62 226.19" stroke-dashoffset="56.55" stroke-linecap="round" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="var(--rose-deep)" font-family="DM Serif Display">10%</text></svg><span class="ring-lbl">COD Collected</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-hd">Collection Rate Trend <span class="sap-src">ORCT</span></div>
+      <svg viewBox="0 0 360 130" style="width:100%"><line x1="24" y1="10" x2="24" y2="110" stroke="var(--border)" stroke-width="1"/><line x1="24" y1="110" x2="350" y2="110" stroke="var(--border)" stroke-width="1"/><polyline points="24,88 82,84 140,80 198,84 256,87 314,90" fill="none" stroke="var(--coral-deep)" stroke-width="2.5" stroke-linecap="round"/><polyline points="24,88 82,84 140,80 198,84 256,87 314,90 314,110 24,110" fill="rgba(220,38,38,.06)"/><line x1="24" y1="46" x2="350" y2="46" stroke="var(--sage-deep)" stroke-width="1.5" stroke-dasharray="4,3"/><text x="352" y="49" font-size="8" fill="var(--sage-deep)" font-weight="700" font-family="DM Sans">Target</text><text x="24" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Oct</text><text x="82" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Nov</text><text x="140" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Dec</text><text x="198" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Jan</text><text x="256" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Feb</text><text x="314" y="123" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Mar</text></svg>
+    </div>
+  </div>
+
+  <!-- COD EXTRA VISUALS -->
+  <div class="g2 mt12">
+    <div class="card">
+      <div class="card-hd">Failed Delivery — Root Cause Analysis <span class="sap-src">ODLN · Driver Log</span></div>
+      <div style="display:flex;align-items:center;gap:24px;padding:12px 0">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="40" fill="none" stroke="var(--canvas)" stroke-width="18"/>
+          <circle cx="55" cy="55" r="40" fill="none" stroke="var(--coral-deep)" stroke-width="18"
+            stroke-dasharray="150.8 251.3" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="40" fill="none" stroke="var(--honey-deep)" stroke-width="18"
+            stroke-dasharray="62.8 251.3" stroke-dashoffset="-150.8" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="40" fill="none" stroke="var(--sky-deep)" stroke-width="18"
+            stroke-dasharray="37.7 251.3" stroke-dashoffset="-213.6" transform="rotate(-90 55 55)"/>
+          <text x="55" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" font-family="DM Serif Display">Failed</text>
+          <text x="55" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="var(--coral-deep)" font-family="DM Serif Display">25%</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div onclick="toast('Customer not home: 60% of failures — SMS pre-notification recommended')" style="cursor:pointer;display:flex;align-items:center;gap:7px"><div style="width:10px;height:10px;border-radius:3px;background:var(--coral-deep)"></div><div><div style="font-size:11.5px;font-weight:600;color:var(--ink)">Customer Not Home</div><div style="font-size:10px;color:var(--ink3)">60% of failures</div></div></div>
+          <div onclick="toast('Wrong / incomplete address: 25% of failures — Address verification at order entry')" style="cursor:pointer;display:flex;align-items:center;gap:7px"><div style="width:10px;height:10px;border-radius:3px;background:var(--honey-deep)"></div><div><div style="font-size:11.5px;font-weight:600;color:var(--ink)">Wrong Address</div><div style="font-size:10px;color:var(--ink3)">25% of failures</div></div></div>
+          <div onclick="toast('Access / road issues: 15% of failures — Route planning improvement')" style="cursor:pointer;display:flex;align-items:center;gap:7px"><div style="width:10px;height:10px;border-radius:3px;background:var(--sky-deep)"></div><div><div style="font-size:11.5px;font-weight:600;color:var(--ink)">Access Issues</div><div style="font-size:10px;color:var(--ink3)">15% of failures</div></div></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--sky-soft);border-radius:8px;border:1px solid var(--sky);font-size:10.5px;color:var(--sky-deep);">💡 <strong>Recommendation:</strong> Auto-SMS to customer 2 hours before delivery. Expected: -40% failure rate.</div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Delivery Performance by Driver <span class="sap-src">ODLN · OHEM</span></div>
+      <table class="tbl">
+        <thead><tr><th>Driver</th><th>Deliveries</th><th>Success %</th><th>COD Collected</th><th>Avg Time</th><th>Rating</th></tr></thead>
+        <tbody>
+          <tr onclick="toast('Driver: Kamal — 94% success, 88% COD collection — Top performer')"><td style="font-weight:600">Kamal P.</td><td>42</td><td style="color:var(--sage-deep);font-weight:700">94%</td><td style="color:var(--sage-deep);font-weight:700">88%</td><td>28 min</td><td><span class="pill pill-g">★★★★★</span></td></tr>
+          <tr onclick="toast('Driver: Suresh — 82% success, 64% COD collection — Average')"><td style="font-weight:600">Suresh M.</td><td>38</td><td style="color:var(--honey-deep);font-weight:700">82%</td><td style="color:var(--honey-deep);font-weight:700">64%</td><td>35 min</td><td><span class="pill pill-y">★★★☆☆</span></td></tr>
+          <tr onclick="toast('Driver: Nimal — 68% success, 12% COD collection — Needs training urgently')"><td style="font-weight:600">Nimal R.</td><td>31</td><td style="color:var(--coral-deep);font-weight:700">68%</td><td style="color:var(--coral-deep);font-weight:700">12%</td><td>48 min</td><td><span class="pill pill-r">★★☆☆☆</span></td></tr>
+          <tr onclick="toast('Driver: Ruwan — 71% success, 8% COD collection — POS device issue identified')"><td style="font-weight:600">Ruwan S.</td><td>28</td><td style="color:var(--honey-deep);font-weight:700">71%</td><td style="color:var(--coral-deep);font-weight:700">8%</td><td>42 min</td><td><span class="pill pill-y">★★★☆☆</span></td></tr>
+        </tbody>
+      </table>
+      <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:10px" onclick="toast('📋 Driver training schedule generated for Nimal R. and Ruwan S.')">📋 Generate Training Plan</button>
+    </div>
+  </div>
+</div>
+
+<!-- WHOLESALE -->
+<div class="page" id="pg-wholesale">
+  <div class="pg-head"><div><h1 style="color:var(--mint-deep)">🏭 Wholesale Department</h1><p>Health Score: 71/100 · SAP: OINV, OCRD, ORCT · Best Performing This Month</p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-ws"><button class="filter-btn on" onclick="setF(this,'fb-ws','MTD')">MTD</button><button class="filter-btn" onclick="setF(this,'fb-ws','YTD')">YTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button><button class="btn btn-sage btn-sm" onclick="toast('📤 Wholesale performance report exported')">Export</button></div>
+  </div>
+  <div class="alert alert-g">🟢 <strong>Dealer Sales Growth at 95%</strong> — Outstanding performance this month. Recommend replicating this model across other departments. <button class="btn btn-ghost btn-sm alert-action" onclick="toast('📋 Best-practice document drafted for other departments')">Share Model</button></div>
+  <div class="g4">
+    <div class="kc kc-mint" onclick="openModal('Dealer Sales Growth','95%','mint','Exceptional result: 95% of target achieved with 5 days remaining in the month. Key success drivers: new dealer incentive programme, revised bulk discount structure, and dedicated account manager allocation.','OINV · OCRD')"><div class="kc-stripe"></div><div class="kc-icon">📈</div><div class="kc-label">Dealer Sales Growth</div><div class="kc-value">95%</div><div class="kc-trend up">▲ Outstanding</div></div>
+    <div class="kc kc-sage" onclick="openModal('New Customers','+25 dealers','sage','25 new dealer accounts added this month against a target of 20. Referral programme generating high-quality leads. Average first-order value of new dealers is 18% higher than existing average.','OCRD')"><div class="kc-stripe"></div><div class="kc-icon">👥</div><div class="kc-label">New Customers</div><div class="kc-value">+25</div><div class="kc-trend up">▲ Exceeded target by 5</div></div>
+    <div class="kc kc-honey" onclick="openModal('Credit Collection Days','30 days','honey','30-day average collection. Target is 21 days. Three key accounts are at 45+ days — escalation letters sent. Revised credit terms being discussed with two accounts.','ORCT · OINV')"><div class="kc-stripe"></div><div class="kc-icon">📅</div><div class="kc-label">Credit Collection Days</div><div class="kc-value">30 days</div><div class="kc-trend flat">→ Target: 21 days</div></div>
+    <div class="kc kc-aqua" onclick="openModal('Customer Order Value','+30%','aqua','Average wholesale order value up 30% year-on-year. Larger project orders from construction sector are the primary driver. High-value building material bundling is working well.','OINV · ORDR')"><div class="kc-stripe"></div><div class="kc-icon">💼</div><div class="kc-label">Customer Order Value</div><div class="kc-value">+30%</div><div class="kc-trend up">▲ Excellent growth</div></div>
+  </div>
+
+  <!-- WHOLESALE EXTRA VISUALS -->
+  <div class="g2 mt12">
+    <div class="card">
+      <div class="card-hd">Top Dealer Accounts — AR Ageing <span class="sap-src">OCRD · ORCT · OINV</span></div>
+      <table class="tbl">
+        <thead><tr><th>Dealer</th><th>MTD Sales</th><th>Credit Limit</th><th>Outstanding</th><th>Days O/D</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr onclick="toast('BuildMart: LKR 2.1M sales. Outstanding LKR 680K — 18 days. Good standing')"><td style="font-weight:600;color:var(--ink)">BuildMart Ltd</td><td style="color:var(--sage-deep);font-weight:600">LKR 2.1M</td><td>LKR 1.0M</td><td style="color:var(--honey-deep)">LKR 680K</td><td>18 days</td><td><span class="pill pill-g">Current</span></td></tr>
+          <tr onclick="toast('City Constructions: LKR 1.8M sales. Outstanding LKR 920K — 31 days. Follow up')"><td style="font-weight:600;color:var(--ink)">City Constructions</td><td style="color:var(--sage-deep);font-weight:600">LKR 1.8M</td><td>LKR 1.2M</td><td style="color:var(--honey-deep)">LKR 920K</td><td style="color:var(--honey-deep);font-weight:700">31 days</td><td><span class="pill pill-y">Follow Up</span></td></tr>
+          <tr onclick="toast('ProBuild: LKR 1.4M sales. Outstanding LKR 1.1M — 47 days. OVERDUE — escalate')"><td style="font-weight:600;color:var(--ink)">ProBuild Solutions</td><td style="color:var(--sage-deep);font-weight:600">LKR 1.4M</td><td>LKR 800K</td><td style="color:var(--coral-deep);font-weight:700">LKR 1.1M</td><td style="color:var(--coral-deep);font-weight:700">47 days</td><td><span class="pill pill-r">Overdue</span></td></tr>
+          <tr onclick="toast('HomeHaven: LKR 0.9M sales. Outstanding LKR 210K — 8 days. Excellent')"><td style="font-weight:600;color:var(--ink)">HomeHaven Stores</td><td style="color:var(--sage-deep);font-weight:600">LKR 0.9M</td><td>LKR 600K</td><td style="color:var(--sage-deep)">LKR 210K</td><td>8 days</td><td><span class="pill pill-g">Current</span></td></tr>
+          <tr onclick="toast('RenovateX: New dealer — LKR 0.4M first order. Excellent onboarding')"><td style="font-weight:600;color:var(--mint-deep)">RenovateX ⭐ New</td><td style="color:var(--mint-deep);font-weight:600">LKR 0.4M</td><td>LKR 300K</td><td style="color:var(--sage-deep)">LKR 0</td><td>0 days</td><td><span class="pill pill-g">Current</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px;padding:8px 10px;background:var(--sage-soft);border-radius:8px;border:1px solid var(--sage);font-size:10.5px;color:var(--sage-deep);">✅ <strong>Power BI:</strong> AR ageing auto-refreshed from SAP ORCT every 15 minutes. Drill-through links to customer ledger.</div>
+    </div>
+    <div class="card">
+      <div class="card-hd">New Dealer Acquisition Trend <span class="sap-src">OCRD</span></div>
+      <svg viewBox="0 0 280 160" style="width:100%">
+        <line x1="26" y1="10" x2="26" y2="120" stroke="var(--border)" stroke-width="1"/>
+        <line x1="26" y1="120" x2="274" y2="120" stroke="var(--border)" stroke-width="1"/>
+        <polyline points="26,98 66,88 106,84 146,76 186,68 226,58 266,48" fill="none" stroke="var(--mint-deep)" stroke-width="2.5" stroke-linecap="round"/>
+        <polyline points="26,98 66,88 106,84 146,76 186,68 226,58 266,48 266,120 26,120" fill="rgba(5,150,105,.06)"/>
+        <circle cx="26" cy="98" r="4" fill="var(--mint-deep)"/>
+        <circle cx="66" cy="88" r="4" fill="var(--mint-deep)"/>
+        <circle cx="106" cy="84" r="4" fill="var(--mint-deep)"/>
+        <circle cx="146" cy="76" r="4" fill="var(--mint-deep)"/>
+        <circle cx="186" cy="68" r="4" fill="var(--mint-deep)"/>
+        <circle cx="226" cy="58" r="4" fill="var(--mint-deep)"/>
+        <circle cx="266" cy="48" r="5" fill="var(--mint-deep)"/>
+        <text x="26" y="133" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Oct</text>
+        <text x="66" y="133" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Nov</text>
+        <text x="106" y="133" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Dec</text>
+        <text x="146" y="133" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Jan</text>
+        <text x="186" y="133" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Feb</text>
+        <text x="226" y="133" text-anchor="middle" font-size="8.5" fill="var(--ink4)" font-family="DM Sans">Mar</text>
+        <text x="26" y="95" font-size="8.5" fill="var(--mint-deep)" font-weight="700" font-family="DM Sans">12</text>
+        <text x="266" y="45" text-anchor="middle" font-size="8.5" fill="var(--mint-deep)" font-weight="700" font-family="DM Sans">25</text>
+      </svg>
+      <div style="display:flex;justify-content:space-around;margin-top:8px">
+        <div style="text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--mint-deep)">25</div><div style="font-size:9.5px;color:var(--ink3)">New this month</div></div>
+        <div style="text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--sky-deep)">+108%</div><div style="font-size:9.5px;color:var(--ink3)">YOY growth</div></div>
+        <div style="text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--iris-deep)">LKR 80K</div><div style="font-size:9.5px;color:var(--ink3)">Avg 1st order</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTORY -->
+<div class="page" id="pg-inventory">
+  <div class="pg-head"><div><h1>📦 Inventory Management</h1><p>Cross-department stock health · SAP: OITM, OWTR, OIGE</p></div>
+    <div class="pg-actions"><button class="btn btn-sage btn-sm" onclick="toast('📋 Reorder report generated and sent to Purchasing')">📋 Reorder Report</button><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button></div>
+  </div>
+  <div class="g4">
+    <div class="kc kc-coral" onclick="openModal('Total Dead Stock','13%','coral','Dead stock at 13% of total inventory value. Top contributors: Tiles (87% damage write-off), discontinued Electrical lines, and seasonal Tools items. Recommended clearance plan within 30 days.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">💀</div><div class="kc-label">Dead Stock Value</div><div class="kc-value">13%</div><div class="kc-trend down">▼ Clearance Needed</div></div>
+    <div class="kc kc-lav" onclick="openModal('Out-of-Stock Rate','53%','lav','53% of SKUs currently out of stock company-wide. Most critical: Plumbing (71%), Paints (75%), Electrical (40%). Emergency POs raised for Plumbing. Auto-replenishment rules need urgent recalibration.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">⚠️</div><div class="kc-label">Out-of-Stock Rate</div><div class="kc-value">53%</div><div class="kc-trend down">▼ Critical</div></div>
+    <div class="kc kc-aqua" onclick="openModal('Stock Variance Accuracy','95%','aqua','95% system-to-physical accuracy. Monthly cycle counts are working well in Tools and Electrical. Plumbing and Tiles need urgent recounts.','OIGE')"><div class="kc-stripe"></div><div class="kc-icon">✅</div><div class="kc-label">Stock Accuracy</div><div class="kc-value">95%</div><div class="kc-trend up">▲ Excellent</div></div>
+    <div class="kc kc-honey" onclick="openModal('Stock Turnover Avg','81×','honey','Company-wide average of 81 turns. Fasteners leads at 92×. Tiles (23×) and Paints (18×) need improvement through promotional campaigns and write-off programmes.','OITM')"><div class="kc-stripe"></div><div class="kc-icon">🔄</div><div class="kc-label">Stock Turnover (Avg)</div><div class="kc-value">81×</div><div class="kc-trend flat">→ Target: 90×</div></div>
+  </div>
+  <div class="card mt12"><div class="card-hd">Inventory Status by Department <span class="sap-src">OITM · OIGE</span></div>
+    <table class="tbl">
+      <thead><tr><th>Department</th><th>Total SKUs</th><th>In Stock</th><th>Low Stock</th><th>Out of Stock</th><th>Dead Stock %</th><th>Health</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr onclick="nav('tools')"><td><strong style="color:var(--sky-deep)">🔧 Tools</strong></td><td>1,240</td><td style="color:var(--sage-deep);font-weight:600">820</td><td style="color:var(--honey-deep)">180</td><td style="color:var(--coral-deep)">240</td><td style="color:var(--coral-deep)">35%</td><td><span class="pill pill-g">Good</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('🛒 Tools reorder list generated in SAP')">Reorder</button></td></tr>
+        <tr onclick="nav('tiles')"><td><strong style="color:var(--honey-deep)">🏗️ Tiles</strong></td><td>680</td><td style="color:var(--honey-deep);font-weight:600">380</td><td style="color:var(--honey-deep)">120</td><td style="color:var(--coral-deep)">180</td><td style="color:var(--coral-deep)">87%</td><td><span class="pill pill-y">Review</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('📋 Tiles cycle count scheduled')">Count</button></td></tr>
+        <tr onclick="nav('plumbing')"><td><strong style="color:var(--aqua-deep)">🚿 Plumbing</strong></td><td>2,100</td><td style="color:var(--coral-deep);font-weight:600">609</td><td style="color:var(--honey-deep)">420</td><td style="color:var(--coral-deep)">1,071</td><td>—</td><td><span class="pill pill-r">Critical</span></td><td onclick="event.stopPropagation()"><button class="btn btn-rose btn-xs" onclick="toast('🚨 Emergency PO raised for Plumbing — Purchasing alerted')">Emergency PO</button></td></tr>
+        <tr onclick="nav('electrical')"><td><strong style="color:var(--iris-deep)">⚡ Electrical</strong></td><td>3,400</td><td style="color:var(--honey-deep);font-weight:600">1,360</td><td style="color:var(--honey-deep)">680</td><td style="color:var(--coral-deep)">1,360</td><td style="color:var(--honey-deep)">23%</td><td><span class="pill pill-y">Review</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('🛒 Electrical reorder queued')">Reorder</button></td></tr>
+        <tr onclick="nav('paints')"><td><strong style="color:var(--rose-deep)">🎨 Paints</strong></td><td>890</td><td style="color:var(--coral-deep);font-weight:600">223</td><td style="color:var(--honey-deep)">178</td><td style="color:var(--coral-deep)">489</td><td style="color:var(--honey-deep)">25%</td><td><span class="pill pill-r">Critical</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('📅 Paints expiry report generated — 25% at risk')">Expiry Rpt</button></td></tr>
+        <tr onclick="nav('fasteners')"><td><strong style="color:var(--peach-deep)">🔩 Fasteners</strong></td><td>4,200</td><td style="color:var(--sage-deep);font-weight:600">3,486</td><td style="color:var(--honey-deep)">462</td><td style="color:var(--honey-deep)">252</td><td style="color:var(--peach-deep)">46%</td><td><span class="pill pill-y">Review</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('🔍 Shrinkage investigation raised — CCTV review initiated')">Investigate</button></td></tr>
+        <tr onclick="nav('wholesale')"><td><strong style="color:var(--mint-deep)">🏭 Wholesale</strong></td><td>1,800</td><td style="color:var(--sage-deep);font-weight:600">1,530</td><td style="color:var(--honey-deep)">180</td><td style="color:var(--sage-deep)">90</td><td>8%</td><td><span class="pill pill-g">Good</span></td><td onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs" onclick="toast('📊 Wholesale inventory report exported')">Report</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ANALYTICS -->
+<div class="page" id="pg-analytics">
+  <div class="pg-head"><div><h1>📈 Sales Analytics</h1><p>Cross-department revenue analysis · SAP: OINV, ORDR · March 2026</p></div>
+    <div class="pg-actions"><div class="filter-bar" id="fb-an"><button class="filter-btn" onclick="setF(this,'fb-an','Today')">Today</button><button class="filter-btn on" onclick="setF(this,'fb-an','MTD')">MTD</button><button class="filter-btn" onclick="setF(this,'fb-an','YTD')">YTD</button></div><button class="btn btn-ghost btn-sm" onclick="nav('home')">← Dashboard</button><button class="btn btn-sky btn-sm" onclick="toast('📤 Analytics report exported')">Export</button></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-hd">Gross Margin by Department <span class="sap-src">OINV · OPCH</span></div>
+      <svg viewBox="0 0 400 200" style="width:100%">
+        <line x1="36" y1="10" x2="36" y2="160" stroke="var(--border)" stroke-width="1"/><line x1="36" y1="160" x2="390" y2="160" stroke="var(--border)" stroke-width="1"/>
+        <g onclick="nav('tools')" style="cursor:pointer"><rect x="44" y="74" width="34" height="86" rx="6" fill="var(--sage)" opacity=".6"/><rect x="44" y="74" width="15" height="86" rx="6" fill="var(--sage-deep)"/><text x="61" y="69" text-anchor="middle" font-size="9" fill="var(--sage-deep)" font-weight="700" font-family="DM Sans">72%</text><text x="61" y="174" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">Tools</text></g>
+        <g onclick="nav('tiles')" style="cursor:pointer"><rect x="92" y="115" width="34" height="45" rx="6" fill="var(--honey)" opacity=".6"/><rect x="92" y="115" width="15" height="45" rx="6" fill="var(--honey-deep)"/><text x="109" y="110" text-anchor="middle" font-size="9" fill="var(--honey-deep)" font-weight="700" font-family="DM Sans">37%</text><text x="109" y="174" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">Tiles</text></g>
+        <g onclick="nav('plumbing')" style="cursor:pointer"><rect x="140" y="65" width="34" height="95" rx="6" fill="var(--aqua)" opacity=".6"/><rect x="140" y="65" width="15" height="95" rx="6" fill="var(--aqua-deep)"/><text x="157" y="60" text-anchor="middle" font-size="9" fill="var(--aqua-deep)" font-weight="700" font-family="DM Sans">75%</text><text x="157" y="174" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">Plumb.</text></g>
+        <g onclick="nav('electrical')" style="cursor:pointer"><rect x="188" y="100" width="34" height="60" rx="6" fill="var(--iris)" opacity=".6"/><rect x="188" y="100" width="15" height="60" rx="6" fill="var(--iris-deep)"/><text x="205" y="95" text-anchor="middle" font-size="9" fill="var(--iris-deep)" font-weight="700" font-family="DM Sans">50%</text><text x="205" y="174" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">Electr.</text></g>
+        <g onclick="nav('paints')" style="cursor:pointer"><rect x="236" y="130" width="34" height="30" rx="6" fill="var(--rose)" opacity=".6"/><rect x="236" y="130" width="15" height="30" rx="6" fill="var(--rose-deep)"/><text x="253" y="125" text-anchor="middle" font-size="9" fill="var(--rose-deep)" font-weight="700" font-family="DM Sans">25%</text><text x="253" y="174" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">Paints</text></g>
+        <g onclick="nav('fasteners')" style="cursor:pointer"><rect x="284" y="82" width="34" height="78" rx="6" fill="var(--peach)" opacity=".6"/><rect x="284" y="82" width="15" height="78" rx="6" fill="var(--peach-deep)"/><text x="301" y="77" text-anchor="middle" font-size="9" fill="var(--peach-deep)" font-weight="700" font-family="DM Sans">65%</text><text x="301" y="174" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">Fast.</text></g>
+        <g onclick="nav('wholesale')" style="cursor:pointer"><rect x="332" y="52" width="34" height="108" rx="6" fill="var(--mint)" opacity=".6"/><rect x="332" y="52" width="15" height="108" rx="6" fill="var(--mint-deep)"/><text x="349" y="47" text-anchor="middle" font-size="9" fill="var(--mint-deep)" font-weight="700" font-family="DM Sans">85%</text><text x="349" y="174" text-anchor="middle" font-size="8.5" fill="var(--ink3)" font-family="DM Sans">Whole.</text></g>
+        <line x1="36" y1="115" x2="390" y2="115" stroke="var(--coral-deep)" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="392" y="118" font-size="7.5" fill="var(--coral-deep)" font-weight="700" font-family="DM Sans">45%T</text>
+      </svg>
+      <div style="font-size:10px;color:var(--ink4);margin-top:6px;text-align:center">💡 Click any bar to navigate to that department</div>
+    </div>
+    <div class="card"><div class="card-hd">Company Revenue Trend — 6 Months <span class="sap-src">OINV</span></div>
+      <svg viewBox="0 0 380 190" style="width:100%">
+        <line x1="24" y1="10" x2="24" y2="150" stroke="var(--border)" stroke-width="1"/><line x1="24" y1="150" x2="370" y2="150" stroke="var(--border)" stroke-width="1"/>
+        <line x1="24" y1="110" x2="370" y2="110" stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <line x1="24" y1="70"  x2="370" y2="70"  stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <line x1="24" y1="30"  x2="370" y2="30"  stroke="var(--border)" stroke-width=".6" stroke-dasharray="3"/>
+        <polyline points="24,120 90,106 156,112 222,88 288,76 354,66" fill="none" stroke="var(--sky-deep)" stroke-width="2.5" stroke-linecap="round"/>
+        <polyline points="24,120 90,106 156,112 222,88 288,76 354,66 354,150 24,150" fill="rgba(59,130,246,.05)"/>
+        <polyline points="24,130 90,126 156,120 222,116 288,110 354,102" fill="none" stroke="var(--border2)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="24" cy="120" r="4.5" fill="var(--sky-deep)"/><circle cx="90" cy="106" r="4.5" fill="var(--sky-deep)"/><circle cx="156" cy="112" r="4.5" fill="var(--sky-deep)"/><circle cx="222" cy="88" r="4.5" fill="var(--sky-deep)"/><circle cx="288" cy="76" r="4.5" fill="var(--sky-deep)"/><circle cx="354" cy="66" r="4.5" fill="var(--sky-deep)"/>
+        <text x="24" y="164" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Oct</text><text x="90" y="164" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Nov</text><text x="156" y="164" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Dec</text><text x="222" y="164" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Jan</text><text x="288" y="164" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Feb</text><text x="354" y="164" text-anchor="middle" font-size="9" fill="var(--ink4)" font-family="DM Sans">Mar</text>
+      </svg>
+      <div style="display:flex;gap:14px;margin-top:6px">
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)"><div style="width:10px;height:2px;background:var(--sky-deep)"></div>Actual Revenue</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)"><div style="width:10px;height:2px;background:var(--border2)"></div>Target</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main><!-- /main -->
+
+<script>
+// ─────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────
+const pageMap = {
+  home:'Master KPI', tools:'Tools Dept', tiles:'Tiles Dept',
+  plumbing:'Plumbing Dept', electrical:'Electrical Dept',
+  paints:'Paints Dept', fasteners:'Fasteners Dept',
+  cod:'COD Operations', wholesale:'Wholesale Dept',
+  inventory:'Inventory', staff:'Staff Performance',
+  credit:'Credit & Collections', analytics:'Sales Analytics'
+};
+let toastT;
+
+// ─────────────────────────────────────
+//  NAVIGATION
+// ─────────────────────────────────────
+function nav(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+
+  const pg = document.getElementById('pg-'+id);
+  if(pg){ pg.classList.add('active'); }
+
+  document.querySelectorAll('.sb-link').forEach(l=>{
+    const oc = l.getAttribute('onclick')||'';
+    if(oc.includes("'"+id+"'")) l.classList.add('active');
+  });
+
+  document.getElementById('bcPage').textContent = pageMap[id]||id;
+  closeNotif();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─────────────────────────────────────
+//  DATE FILTER
+// ─────────────────────────────────────
+function setF(btn,gid,label){
+  const grp = document.getElementById(gid);
+  grp.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  toast('📅 Period switched to: '+label);
+}
+
+// ─────────────────────────────────────
+//  TABS
+// ─────────────────────────────────────
+function showTab(btn, targetId, tabsId){
+  // hide all siblings
+  const prefix = targetId.replace(/-[^-]*$/,'');
+  ['elec-r','elec-w','elec-c'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.style.display='none';
+  });
+  const target = document.getElementById(targetId);
+  if(target) target.style.display='block';
+
+  const tabs = document.getElementById(tabsId);
+  tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ─────────────────────────────────────
+//  NOTIFICATION PANEL
+// ─────────────────────────────────────
+function toggleNotif(){
+  document.getElementById('notifPanel').classList.toggle('open');
+}
+function closeNotif(){
+  document.getElementById('notifPanel').classList.remove('open');
+}
+
+
+// ─────────────────────────────────────
+//  TOAST
+// ─────────────────────────────────────
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ─────────────────────────────────────
+//  MODAL
+// ─────────────────────────────────────
+const colorTokens = {
+  sky:{v:'var(--sky-deep)',bg:'var(--sky-soft)',p:'var(--sky)'},
+  sage:{v:'var(--sage-deep)',bg:'var(--sage-soft)',p:'var(--sage)'},
+  rose:{v:'var(--rose-deep)',bg:'var(--rose-soft)',p:'var(--rose)'},
+  iris:{v:'var(--iris-deep)',bg:'var(--iris-soft)',p:'var(--iris)'},
+  honey:{v:'var(--honey-deep)',bg:'var(--honey-soft)',p:'var(--honey)'},
+  aqua:{v:'var(--aqua-deep)',bg:'var(--aqua-soft)',p:'var(--aqua)'},
+  peach:{v:'var(--peach-deep)',bg:'var(--peach-soft)',p:'var(--peach)'},
+  lav:{v:'var(--lav-deep)',bg:'var(--lav-soft)',p:'var(--lav)'},
+  mint:{v:'var(--mint-deep)',bg:'var(--mint-soft)',p:'var(--mint)'},
+  blush:{v:'var(--blush-deep)',bg:'var(--blush-soft)',p:'var(--blush)'},
+  coral:{v:'var(--coral-deep)',bg:'var(--coral-soft)',p:'var(--coral)'}
+};
+
+function openModal(title,value,color,desc,sap){
+  const c = colorTokens[color]||colorTokens.sky;
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mBody').innerHTML = `
+    <div class="modal-kpi-hero" style="background:${c.bg};border:1.5px solid ${c.p}">
+      <div class="modal-kpi-val" style="color:${c.v}">${value}</div>
+      <div class="modal-kpi-lbl" style="color:${c.v}">${title}</div>
+    </div>
+    <div class="modal-info-grid">
+      <div class="modal-info-box" style="background:var(--sage-soft);border:1.5px solid var(--sage)">
+        <div class="label" style="color:var(--sage-deep)">SAP Source</div>
+        <div class="value" style="color:var(--sage-deep);font-family:'DM Mono',monospace;font-size:11px">${sap}</div>
+      </div>
+      <div class="modal-info-box" style="background:var(--sky-soft);border:1.5px solid var(--sky)">
+        <div class="label" style="color:var(--sky-deep)">Refresh Rate</div>
+        <div class="value" style="color:var(--sky-deep)">Every 15 min</div>
+      </div>
+      <div class="modal-info-box" style="background:var(--honey-soft);border:1.5px solid var(--honey)">
+        <div class="label" style="color:var(--honey-deep)">Data Type</div>
+        <div class="value" style="color:var(--honey-deep)">Live KPI</div>
+      </div>
+    </div>
+    <div class="modal-desc">${desc}</div>
+    <div class="modal-actions">
+      <button class="btn btn-sky" style="flex:1;justify-content:center" onclick="toast('📊 Drill-through report opened for ${title}');closeModal()">📊 Drill Through</button>
+      <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="toast('📤 ${title} trend exported to Excel')">📤 Export Trend</button>
+      <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="toast('🔔 Alert rule set for ${title}')">🔔 Set Alert</button>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+function handleOverlayClick(e){ if(e.target===document.getElementById('overlay')) closeModal(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+// ─────────────────────────────────────
+//  SEARCH
+// ─────────────────────────────────────
+const searchIndex = {
+  'tools':['tool','drill','hammer','wrench','garden'],
+  'tiles':['tile','floor','ceramic','grout','bulk'],
+  'plumbing':['plumb','pipe','tap','valve','fitting'],
+  'electrical':['electric','cable','switch','socket','led'],
+  'paints':['paint','colour','color','tinting','mixing'],
+  'fasteners':['fastener','bolt','nut','screw','bin'],
+  'cod':['cod','delivery','courier','driver'],
+  'wholesale':['wholesale','dealer','credit','b2b'],
+  'inventory':['inventory','stock','warehouse','reorder'],
+  'analytics':['analytic','chart','revenue','sales','margin']
+};
+function doSearch(v){
+  if(!v.trim()) return;
+  const q = v.toLowerCase();
+  for(const [page,kws] of Object.entries(searchIndex)){
+    if(kws.some(k=>q.includes(k))){
+      toast('🔍 Found "'+ pageMap[page] +'" — navigating…');
+      setTimeout(()=>{ nav(page); document.getElementById('searchInp').value=''; }, 280);
+      return;
+    }
+  }
+  toast('🔍 Searching KPIs for: "'+v+'"');
+}
+document.getElementById('searchInp').addEventListener('keydown',e=>{
+  if(e.key==='Enter') doSearch(e.target.value);
+});
+</script>
+
+
+</body>
+</html>
